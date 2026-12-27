@@ -16,6 +16,8 @@ assert len(blob) == keep * 11 and blob[:keep*6] == raw[:keep*6], 'portrait.bin d
 html = (here / 'src.html').read_text()
 
 content = json.loads((here / 'content.json').read_text())
+for x in content['blog']:  # long posts live in their own file; a line starting with ## is a heading
+    if x.get('body_file'): x['body'] = (here / x['body_file']).read_text()
 preview = '--preview' in sys.argv
 if preview:
     for k in ('two', 'three'):
@@ -72,8 +74,8 @@ def dialogs():
         out.append(f'<dialog id="all-{kind}" aria-label="All {NAMES[kind]}">{top}<h2>All {NAMES[kind]}</h2><ol class="all">{rows}</ol></dialog>')
     for i, x in enumerate(content['blog']):
         if x.get('body') and not x.get('link'):
-            body = ''.join(f'<p>{e(p.strip())}</p>' for p in x['body'].split('\n\n') if p.strip())
-            out.append(f'<dialog id="post-{i}" aria-label="{e(x["title"])}">{top}<article class="note"><h2>{e(x["title"])}</h2>{body}</article></dialog>')
+            body = ''.join(f'<h3>{e(p.strip()[3:])}</h3>' if p.strip().startswith('## ') else f'<p>{e(p.strip())}</p>' for p in x['body'].split('\n\n') if p.strip())
+            out.append(f'<dialog id="post-{i}" aria-label="{e(x["title"])}">{top}<article class="note"><h2>{e(x["title"])}</h2>' + (f'<p class="when">{e(x["date"])}</p>' if x.get('date') else '') + f'{body}</article></dialog>')
     return '\n'.join(out)
 
 html = html.replace('__PROJECTS__', section('projects', 'The first project is coming soon.'))

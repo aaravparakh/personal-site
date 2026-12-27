@@ -90,8 +90,9 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;background
 .all button.name{font:inherit;font-size:clamp(28px,3.2vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1;text-align:left;color:var(--accent);background:none;border:0;cursor:pointer}
 .all .name:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .all p{max-width:46ch}.all .link{padding:0;justify-self:start}
-.note{max-width:62ch;font-size:20px;line-height:1.5}.note h2{margin-bottom:32px}.note p+p{margin-top:1.1em}
-.when{color:var(--grey);margin-top:14px}
+.note{max-width:62ch;margin:0 auto;font-size:20px;line-height:1.6}.note h2{font-size:clamp(38px,5vw,72px)}.note p{margin-top:1.1em}
+.note h3{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin-top:2em}.note h3+p{margin-top:.6em}
+.when{color:var(--grey);margin-top:14px}.note .when{margin:18px 0 36px}
 html:has(dialog[open]){overflow:hidden}
 
 /* when the figure reaches the intro, give the intro its own ground */
