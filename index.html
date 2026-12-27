@@ -5,24 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
-<meta name="theme-color" content="#F7F7F8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B365D'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f172a'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<script>
+/* saved choice first, otherwise follow the visitor's device */
+(()=>{let t;try{t=localStorage.getItem('theme')}catch{}
+if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#030712'}})();
+</script>
 <style>
-:root{--paper:#F7F7F8;--ink:#0a0a0a;--grey:#5c5c60;--line:#d4d4d8;--accent:#1B365D;--g:clamp(20px,2.4vw,40px)}
+:root{color-scheme:light;--paper:#fff;--ink:#0f172a;--grey:#6b7280;--line:#e5e7eb;--accent:#0ea5e9;--g:clamp(20px,2.4vw,40px)}
+:root.dark{color-scheme:dark;--paper:#030712;--ink:#f3f4f6;--grey:#9ca3af;--line:#374151;--accent:#38bdf8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--accent);color:#0f172a}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--g);background:var(--paper);border-bottom:1px solid var(--line)}
 .mark{font-weight:700;letter-spacing:-.03em;font-size:20px}
-nav{display:flex;gap:clamp(16px,2.5vw,36px);font-size:16px}
+nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);font-size:16px}
 header a{padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
+.theme{width:44px;height:44px;margin:0 -12px 0 -8px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
+.theme svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme:hover{color:var(--accent)}
+.theme .moon,.dark .theme .sun{display:none}.dark .theme .moon{display:block}
 section{position:relative;min-height:100vh;min-height:100svh;padding:calc(60px + var(--g)) var(--g) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-content:end}
 section+section{border-top:1px solid var(--line)}
 section>*{position:relative;z-index:2}
@@ -33,10 +43,10 @@ h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:.95}
 .intro{grid-column:1/5}
 .intro p{font-size:clamp(20px,1.75vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:23ch}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
 .btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#0f172a}
+.btn:hover,.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 h2,.big{font-size:clamp(44px,6.4vw,112px)}
 .big{color:var(--accent)}
@@ -62,7 +72,7 @@ dt{color:var(--grey)}
 .link{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .link:hover{color:var(--accent)}
 .bar .step~.link{margin-left:auto}
-button.btn{color:inherit;cursor:pointer;font-family:inherit}button.btn.solid,button.btn:hover{color:#fff}
+button.btn{cursor:pointer;font-family:inherit}
 
 /* everything in one list, and the note reader */
 dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;background:var(--paper);color:var(--ink);padding:0 var(--g) 60px;overscroll-behavior:contain}
@@ -93,7 +103,7 @@ html:has(dialog[open]){overflow:hidden}
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#projects">Projects</a><a href="#notes">Notes</a><a href="#contact">Contact</a></nav></header>
+<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button class="theme" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M4.900 19.100 6 18M18 6l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg></button></nav></header>
 
 <main>
 <section class="hero" id="top">
@@ -104,6 +114,13 @@ html:has(dialog[open]){overflow:hidden}
       <a class="btn solid" href="#" target="_blank" rel="noopener">CV <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
       <a class="btn" href="https://linkedin.com/in/aarav-parakh" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
     </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="text left">
+    <h2>Blog</h2>
+    <p class="lede">Short posts on what I&#x27;m reading, building or changing my mind about. The first one is coming soon.</p>
   </div>
 </section>
 
@@ -120,13 +137,6 @@ html:has(dialog[open]){overflow:hidden}
       <span class="count" aria-live="polite"></span>
       <button class="link" data-open="all-projects">All projects</button>
     </div>
-  </div>
-</section>
-
-<section id="notes">
-  <div class="text left">
-    <h2>Notes</h2>
-    <p class="lede">Short notes on what I&#x27;m reading, building or changing my mind about. The first one is coming soon.</p>
   </div>
 </section>
 
@@ -218,7 +228,7 @@ const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileS
 const pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,`
 attribute vec3 pa,na,pb,nb;attribute float ta,tb,sd;
-uniform float fa,fb,mixk,boom,mask,time,yaw,pitch,scale,push,aspect,px;uniform vec2 off,mouse;
+uniform float night,fa,fb,mixk,boom,mask,time,yaw,pitch,scale,push,aspect,px;uniform vec2 off,mouse;
 varying vec3 col;varying float al;
 void main(){
   /* each dot leaves and lands at its own moment */
@@ -240,7 +250,10 @@ void main(){
   gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
   gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
   float k=clamp(tone+.12*rim,0.,1.);
-  vec3 lo=vec3(.05,.08,.14),mid=mix(vec3(.40,.50,.63),vec3(.20,.31,.47),body),hi=vec3(.96,.97,.98);
+  /* the portrait stays muted slate in both themes; only the other forms take the sky blue */
+  vec3 lo=mix(mix(vec3(.03,.20,.32),vec3(.03,.24,.37),night),mix(vec3(.05,.08,.14),vec3(.13,.17,.24),night),isface);
+  vec3 mid=mix(mix(vec3(.05,.59,.85),vec3(.16,.66,.90),night),mix(mix(vec3(.40,.50,.63),vec3(.20,.31,.47),body),mix(vec3(.45,.54,.66),vec3(.27,.37,.51),body),night),isface);
+  vec3 hi=vec3(.96,.97,.98);
   col=k<.5?mix(lo,mid,k*2.):mix(mid,hi,k*2.-1.);
   float foot=mix(1.,smoothstep(-1.82,-1.25,p.y),isface);
   al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
@@ -254,11 +267,11 @@ gl.linkProgram(pr);gl.useProgram(pr);
 const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
 const at={};['pa','na','ta','pb','nb','tb','sd'].forEach(n=>{at[n]=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(at[n])});
 buf(seed);gl.vertexAttribPointer(at.sd,1,gl.FLOAT,false,0,0);
-const faceBuf=buf(face),shapes={command:buf(make(command)),chart:buf(make(chart))},forms=[faceBuf,shapes.command,buf(make(pen)),faceBuf];
+const faceBuf=buf(face),shapes={command:buf(make(command)),chart:buf(make(chart))},forms=[faceBuf,buf(make(pen)),shapes.command,faceBuf];
 const track=document.querySelector('#projects .track'),per=[...track.children].map(e=>shapes[e.dataset.shape]||shapes.command);
-let S=0;
+let S=0,night=+root.classList.contains('dark');
 const aim=(b,x)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(at['p'+x],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(at['n'+x],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(at['t'+x],1,gl.FLOAT,false,28,24)};
-const U={};['fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const U={};['night','fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 gl.enable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
 
 let W,H,dpr,heads=[];
@@ -270,8 +283,8 @@ document.addEventListener('pointerleave',()=>want=0);
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')want=0});
 
 /* one pose per section: x, y, size, turn. The hero y is worked out from the headline. */
-const wide=[[.2,0,.55,0],[-.5,-.03,.68,.35],[.48,-.02,.72,-.2],[.5,-.12,.6,0]];
-const small=[[0,0,.72,0],[0,.47,.56,.35],[0,.47,.62,-.15],[0,.28,.62,0]];
+const wide=[[.2,0,.55,0],[.48,-.02,.72,-.2],[-.5,-.03,.68,.35],[.5,-.12,.6,0]];
+const small=[[0,0,.72,0],[0,.47,.62,-.15],[0,.47,.56,.35],[0,.28,.62,0]];
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 let P=-1;
 function frame(ms){
@@ -297,11 +310,12 @@ function frame(ms){
   const [ox,oy,sc,turn]=[0,1,2,3].map(c=>at0(i,c)+(at0(i+1,c)-at0(i,c))*k),sy=sc*fit;
   push+=(want-push)*.08;
   /* while Projects is on screen, a swipe carries the dots from one project's shape to the next */
-  const last=per.length-1,aimS=last?track.scrollLeft/(track.children[1].offsetLeft-track.children[0].offsetLeft):0,swiping=last>0&&Math.abs(P-1)<.02;
+  const last=per.length-1,aimS=last?track.scrollLeft/(track.children[1].offsetLeft-track.children[0].offsetLeft):0,swiping=last>0&&Math.abs(P-2)<.02;
   if(swiping&&!still){S+=(aimS-S)*.12;if(Math.abs(aimS-S)<.001)S=aimS}else S=Math.round(aimS);
-  S=Math.max(0,Math.min(last,S));forms[1]=per[Math.round(S)];
+  S=Math.max(0,Math.min(last,S));forms[2]=per[Math.round(S)];
   const j=Math.max(0,Math.min(last-1,Math.floor(S)));
   if(swiping){aim(per[j],'a');aim(per[j+1],'b')}else{aim(forms[i],'a');aim(forms[i+1],'b')}
+  night+=(+root.classList.contains('dark')-night)*(still?1:.15);gl.uniform1f(U.night,night);
   gl.uniform1f(U.fa,!swiping&&i===0?1:0);gl.uniform1f(U.fb,!swiping&&i===2?1:0);gl.uniform1f(U.mixk,swiping?S-j:k);
   gl.uniform1f(U.time,t);
   gl.uniform1f(U.yaw,turn+(want&&!still?mx*.34:Math.sin(t*.4)*.18));
@@ -320,7 +334,13 @@ requestAnimationFrame(frame);
 })();
 </script>
 <script>
-/* swipe between projects or notes, and open the full lists */
+/* light and dark */
+document.querySelector('.theme').onclick=()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  document.querySelector('meta[name=theme-color]').content=dark?'#030712':'#ffffff';
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch{}
+};
+/* swipe between projects or posts, and open the full lists */
 (()=>{
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const go={};
