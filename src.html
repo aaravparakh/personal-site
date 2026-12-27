@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f172a'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4F7F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310231C'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
 <script>
 /* saved choice first, otherwise follow the visitor's device */
 (()=>{let t;try{t=localStorage.getItem('theme')}catch{}
-if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#030712'}})();
+if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0B1512'}})();
 </script>
 <style>
-:root{color-scheme:light;--paper:#fff;--ink:#0f172a;--grey:#6b7280;--line:#e5e7eb;--accent:#0ea5e9;--g:clamp(20px,2.4vw,40px)}
-:root.dark{color-scheme:dark;--paper:#030712;--ink:#f3f4f6;--grey:#9ca3af;--line:#374151;--accent:#38bdf8}
+:root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--on:#FFFFFF;--g:clamp(20px,2.4vw,40px)}
+:root.dark{color-scheme:dark;--paper:#0B1512;--ink:#EAF0EC;--grey:#93A49C;--line:#28392F;--accent:#E8935F;--on:#10231C}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--accent);color:#0f172a}
+::selection{background:var(--accent);color:var(--on)}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
@@ -45,7 +45,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:.95}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
 .btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:#0f172a}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .btn:hover,.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 h2,.big{font-size:clamp(44px,6.4vw,112px)}
@@ -193,7 +193,7 @@ const pen=()=>{
     t=.26+R()*.56;x=(R()*2-1)*.022;d=.225;nx=0;ny=0;nz=1;base=.8;
   }else if(t<-.7&&z>0)ink=(Math.abs(x)<.007&&t<-.78)||Math.hypot(x,t+.78)<.022;
   const v=tilt([x*.8,t*1.15,d*.8,nx,ny,nz],-.25,-.72);
-  v.push(ink?0:Math.min(1,base+(base>.4?.32:.62)*Math.pow(lit(v[3],v[4],v[5]),2)-(base>.4?.12:0)));
+  v.push(ink?0:(base>.4?2:0)+Math.min(1,base+(base>.4?.32:.62)*Math.pow(lit(v[3],v[4],v[5]),2)-(base>.4?.3:0)));
   return v;
 };
 /* Gate200: Bitcoin price (bars, log scale) and its 200-day average (line), 2020-07-05 to 2026-12-21,
@@ -204,7 +204,7 @@ const chart=()=>{
   const n=PRICE.length,gap=1.9/n,bx=i=>-.95+gap*(i+.5),hy=v=>-.62+1.3*v,half=gap*.36,deep=.06;
   if(R()<.16){
     const u=R()*(n-1),i=Math.min(n-2,u|0),q=u-i,w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w);
-    return tilt([bx(u),hy(MEAN[i]+(MEAN[i+1]-MEAN[i])*q)+.02*c,.15+.02*z,0,c,z,.6+.25*Math.max(0,c)],.12,0);
+    return tilt([bx(u),hy(MEAN[i]+(MEAN[i+1]-MEAN[i])*q)+.02*c,.15+.02*z,0,c,z,2.42+.3*Math.max(0,c)],.12,0);
   }
   let i,top;do{i=R()*n|0;top=hy(PRICE[i])}while(R()*1.5>top+.82);
   const base=-.8,hold=PRICE[i]>MEAN[i],w=R();let v;
@@ -225,7 +225,8 @@ void main(){
   /* each dot leaves and lands at its own moment */
   float lag=fract(sd*17.)*.45,kk=smoothstep(lag,lag+.55,mixk),fly=4.*kk*(1.-kk);
   vec3 p=mix(pa,pb,kk),m=mix(na,nb,kk);m/=max(length(m),.001);
-  float tone=mix(ta,tb,kk),isface=mix(fa,fb,kk);
+  /* a tone of 2 or more marks a copper dot */
+  float ca=step(1.5,ta),cb=step(1.5,tb),copper=mix(ca,cb,kk),tone=mix(ta-2.*ca,tb-2.*cb,kk),isface=mix(fa,fb,kk);
   vec3 v=p+.006*vec3(sin(time*1.3+sd*40.),cos(time*1.1+sd*71.),sin(time+sd*23.));
   vec3 dir=vec3(sin(sd*91.),cos(sd*57.),sin(sd*33.));
   v+=dir*fly*(.12+.3*fract(sd*13.));
@@ -241,11 +242,16 @@ void main(){
   gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
   gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
   float k=clamp(tone+.12*rim,0.,1.);
-  /* the portrait stays muted slate in both themes; only the other forms take the sky blue */
-  vec3 lo=mix(mix(vec3(.03,.20,.32),vec3(.03,.24,.37),night),mix(vec3(.05,.08,.14),vec3(.13,.17,.24),night),isface);
-  vec3 mid=mix(mix(vec3(.05,.59,.85),vec3(.16,.66,.90),night),mix(mix(vec3(.40,.50,.63),vec3(.20,.31,.47),body),mix(vec3(.45,.54,.66),vec3(.27,.37,.51),body),night),isface);
-  vec3 hi=vec3(.96,.97,.98);
+  /* pine base, copper accent. In the portrait the suit is pine and the skin a muted warm tone, its complement. */
+  vec3 lo=mix(mix(vec3(.03,.13,.10),vec3(.06,.20,.16),night),mix(vec3(.06,.10,.085),vec3(.12,.18,.155),night),isface);
+  /* skin runs down the open collar in a V; everything else below the jaw is cloth */
+  float vee=clamp((-.42-p.y)/.68,0.,1.),neck=smoothstep(-.02,.02,p.x-mix(-.34,.06,vee))*smoothstep(-.02,.02,mix(.32,.12,vee)-p.x)*step(-1.1,p.y);
+  float cloth=smoothstep(-.35,-.42,p.y)*(1.-neck);
+  vec3 suit=mix(vec3(.12,.30,.24),vec3(.18,.38,.31),night),skin=mix(vec3(.62,.49,.41),vec3(.67,.54,.46),night);
+  vec3 mid=mix(mix(vec3(.13,.42,.33),vec3(.29,.60,.49),night),mix(skin,suit,cloth),isface);
+  vec3 hi=vec3(.97,.965,.95),warm=mix(vec3(.69,.31,.15),vec3(.91,.58,.37),night);
   col=k<.5?mix(lo,mid,k*2.):mix(mid,hi,k*2.-1.);
+  col=mix(col,k<.5?warm*(.45+1.1*k):mix(warm,hi,(k-.5)*.9),copper);
   float foot=mix(1.,smoothstep(-1.82,-1.25,p.y),isface);
   al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
   al*=(1.-clamp(f,0.,1.)*.7)*(1.-boom*smoothstep(.45,.8,p.y)*.65*isface);
@@ -328,7 +334,7 @@ requestAnimationFrame(frame);
 /* light and dark */
 document.querySelector('.theme').onclick=()=>{
   const dark=document.documentElement.classList.toggle('dark');
-  document.querySelector('meta[name=theme-color]').content=dark?'#030712':'#ffffff';
+  document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
   try{localStorage.setItem('theme',dark?'dark':'light')}catch{}
 };
 /* swipe between projects or posts, and open the full lists */
