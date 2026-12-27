@@ -13,8 +13,8 @@
 if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0B1512'}})();
 </script>
 <style>
-:root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--on:#FFFFFF;--g:clamp(20px,2.4vw,40px)}
-:root.dark{color-scheme:dark;--paper:#0B1512;--ink:#EAF0EC;--grey:#93A49C;--line:#28392F;--accent:#E8935F;--on:#10231C}
+:root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--on:#FFFFFF;--pine:#1F5C48;--g:clamp(20px,2.4vw,40px)}
+:root.dark{color-scheme:dark;--paper:#0B1512;--ink:#EAF0EC;--grey:#93A49C;--line:#28392F;--accent:#E8935F;--on:#10231C;--pine:#7DB79F}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -46,7 +46,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:.95}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
 .btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
 .btn.solid{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.btn:hover,.btn.solid:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.pine{background:var(--pine);border-color:var(--pine);color:var(--on)}
+.btn:hover,.btn.solid:hover,.btn.pine:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
 h2,.big{font-size:clamp(44px,6.4vw,112px)}
 .big{color:var(--accent)}
@@ -145,8 +146,8 @@ __PROJECTS__
   <div class="text left">
     <h2>Making something? Tell me about it.</h2>
     <div class="btns">
-      <button class="btn solid" data-mail="aaravparakh,gmail,com">aaravparakh [@] gmail [.] com</button>
-      <button class="btn solid" data-mail="aparakh,unc,edu">aparakh [@] unc [.] edu</button>
+      <button class="btn pine" data-mail="aaravparakh,gmail,com">aaravparakh [@] gmail [.] com</button>
+      <button class="btn pine" data-mail="aparakh,unc,edu">aparakh [@] unc [.] edu</button>
       <a class="btn" href="https://linkedin.com/in/aarav-parakh" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
     </div>
   </div>
