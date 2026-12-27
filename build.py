@@ -102,8 +102,13 @@ glide = glide.replace(ms, 'ms=380+Math.min(320,Math.abs(d))+Math.min(500,Math.ab
 start = 'const from=scrollY,d=to-from,'
 assert glide.count(start) == 1
 glide = glide.replace(start, 'going=aimed(to);' + start)
+# leftover trackpad momentum must not cancel a menu click; a real scroll still does
+for a, b in (("addEventListener(e,ev=>{stop();", "addEventListener(e,ev=>{if(menu&&raf&&e==='wheel'&&Math.abs(ev.deltaY)<12)return;stop();"),
+             ("if(best!==null&&bd>1)glide(best);", "if(best!==null&&bd>1){menu=false;glide(best)}")):
+    assert glide.count(a) == 1
+    glide = glide.replace(a, b)
 glide = glide[:-5] + """  /* keep the reader's place when the window changes size or a phone rotates */
-  var going=-1;
+  var going=-1,menu=false;
   function aimed(to){const max=document.documentElement.scrollHeight-innerHeight;return secs.findIndex(s=>Math.abs(Math.min(s.offsetTop,max)-to)<3)}
   let tops=secs.map(s=>s.offsetTop);
   addEventListener('resize',()=>{
@@ -120,7 +125,7 @@ glide = glide[:-5] + """  /* keep the reader's place when the window changes siz
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
-    e.preventDefault();stop();history.pushState(null,'',a.hash);
+    e.preventDefault();stop();history.pushState(null,'',a.hash);menu=true;
     glide(Math.min(document.querySelector(a.hash).offsetTop,document.documentElement.scrollHeight-innerHeight));
   });
 })();"""

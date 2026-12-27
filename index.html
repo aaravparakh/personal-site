@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
-<meta name="theme-color" content="#F4F7F5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-id+KSPqn3wgl0wF6b0wqGO7sQKB8S6GtYwRc+xH2LGE=' 'sha256-3+M3sIEmwcX+uxZWwKw5LFnFxgqK93itgnknubndjbM=' 'sha256-0qtuxIjVhZwpzPVn8nO0kvKIc/ZAKDfA7UmMAlsQRVg=' 'sha256-T6zkG+mzG7lED80aLBVTw/wNwpha51cppt8UgzMk19c='; style-src 'sha256-yOO+3LzXyK51OjYYcW56Veux+kEyanlVVY/YsgcTXuc='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F8F8F8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-i7J38MCpyKEFjeHn6WMWCP065ny9tig6khOjO6i7P98=' 'sha256-3+M3sIEmwcX+uxZWwKw5LFnFxgqK93itgnknubndjbM=' 'sha256-0qtuxIjVhZwpzPVn8nO0kvKIc/ZAKDfA7UmMAlsQRVg=' 'sha256-h+rnCBASJRVLg7+bU9/cJb4Gy7PbWh3x3Mt0AsldXGY='; style-src 'sha256-wYN1DJKsjBUkRLyqVzfk0QWVKWCH+9pPoq4/OJtKmbs='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Aarav Parakh">
 <meta property="og:description" content="Applied math at UNC Chapel Hill. Markets and software on the side.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310231C'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
 <script>
 /* System by default: match the device, and keep matching if it changes. Light or Dark is remembered once picked. */
 (()=>{
@@ -21,7 +21,7 @@
   const paint=()=>{
     const dark=mode==='system'?device.matches:mode==='dark';
     root.classList.toggle('dark',dark);
-    document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
+    document.querySelector('meta[name=theme-color]').content=dark?'#0C0C0C':'#F8F8F8';
     document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode));
   };
   window.setMode=m=>{mode=m;try{m==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',m)}catch{}paint()};
@@ -33,8 +33,8 @@
 })();
 </script>
 <style>
-:root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--fill:#B04E26;--on:#FFFFFF;--second:#1F5C48;--on2:#FFFFFF;--metal:#B04F26;--shadow:#0F1A16;--suit:#1F4D3D;--shape:#216B54;--g:clamp(20px,2.4vw,40px)}
-:root.dark{color-scheme:dark;--paper:#0B1512;--ink:#EAF0EC;--grey:#93A49C;--line:#28392F;--accent:#E8935F;--fill:#E8935F;--on:#10231C;--second:#7DB79F;--on2:#10231C;--metal:#E8945E;--shadow:#1F2E28;--suit:#2E614F;--shape:#4A997D}
+:root{color-scheme:light;--paper:#F8F8F8;--ink:#111111;--grey:#5E5E5E;--line:#DDDDDD;--accent:#6B6B6B;--fill:#111111;--on:#FFFFFF;--second:#E2E2E2;--on2:#111111;--metal:#BDBDBD;--shadow:#151515;--suit:#2A2A2A;--shape:#4A4A4A;--g:clamp(20px,2.4vw,40px)}
+:root.dark{color-scheme:dark;--paper:#0C0C0C;--ink:#F2F2F2;--grey:#9A9A9A;--line:#2B2B2B;--accent:#9E9E9E;--fill:#F2F2F2;--on:#111111;--second:#3A3A3A;--on2:#F2F2F2;--metal:#F2F2F2;--shadow:#262626;--suit:#404040;--shape:#8A8A8A}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -453,19 +453,19 @@ requestAnimationFrame(frame);
       /* reach further in the direction you were already going */
       if(Math.abs(d)<h*(ahead?.5:.22)&&Math.abs(d)<bd){bd=Math.abs(d);best=top}
     }
-    if(best!==null&&bd>1)glide(best);
+    if(best!==null&&bd>1){menu=false;glide(best)}
   }
   addEventListener('scroll',()=>{
     if(raf)return;
     if(scrollY!==last)dir=Math.sign(scrollY-last);
     last=scrollY;later();
   },{passive:true});
-  for(const e of ['wheel','keydown'])addEventListener(e,ev=>{stop();if(ev.deltaY)dir=Math.sign(ev.deltaY);later()},{passive:true});
+  for(const e of ['wheel','keydown'])addEventListener(e,ev=>{if(menu&&raf&&e==='wheel'&&Math.abs(ev.deltaY)<12)return;stop();if(ev.deltaY)dir=Math.sign(ev.deltaY);later()},{passive:true});
   addEventListener('pointerdown',()=>{held=true;stop()},{passive:true});
   addEventListener('touchstart',()=>{held=true;stop()},{passive:true});
   for(const e of ['pointerup','pointercancel','touchend','touchcancel'])addEventListener(e,()=>{held=false;later()},{passive:true});
   /* keep the reader's place when the window changes size or a phone rotates */
-  var going=-1;
+  var going=-1,menu=false;
   function aimed(to){const max=document.documentElement.scrollHeight-innerHeight;return secs.findIndex(s=>Math.abs(Math.min(s.offsetTop,max)-to)<3)}
   let tops=secs.map(s=>s.offsetTop);
   addEventListener('resize',()=>{
@@ -482,7 +482,7 @@ requestAnimationFrame(frame);
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
-    e.preventDefault();stop();history.pushState(null,'',a.hash);
+    e.preventDefault();stop();history.pushState(null,'',a.hash);menu=true;
     glide(Math.min(document.querySelector(a.hash).offsetTop,document.documentElement.scrollHeight-innerHeight));
   });
 })();
