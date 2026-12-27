@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarav Parakh</title>
+<meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002FA7'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<style>
+:root{--paper:#fff;--ink:#0a0a0a;--grey:#5c5c60;--line:#d4d4d8;--blue:#002FA7;--g:clamp(20px,2.4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--g);background:var(--paper);border-bottom:1px solid var(--line);transition:background .35s,color .35s,border-color .35s}
+.mark{font-weight:700;letter-spacing:-.03em;font-size:20px}
+nav{display:flex;gap:clamp(16px,2.5vw,36px);font-size:16px}
+header a{padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.on-blue header{background:var(--blue);color:#fff;border-color:rgba(255,255,255,.35)}
+.on-blue :focus-visible{outline-color:#fff}
+
+section{position:relative;min-height:100vh;min-height:100svh;padding:calc(60px + var(--g)) var(--g) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-content:end}
+section+section{border-top:1px solid var(--line)}
+section>*{position:relative;z-index:2}
+
+h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:.95}
+.hero h1{position:absolute;z-index:0;top:calc(60px + 3.5vh);left:var(--g);font-size:11.75vw;line-height:.9;letter-spacing:-.06em;white-space:nowrap;margin-left:-.06em}
+.intro{grid-column:1/5}
+.intro p{font-size:clamp(20px,1.75vw,28px);line-height:1.25;letter-spacing:-.015em;max-width:23ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
+.btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+h2,.big{font-size:clamp(44px,6.4vw,112px)}
+.big{color:var(--blue)}
+.text{align-self:end}
+.right{grid-column:7/13}
+.left{grid-column:1/7}
+.lede{font-size:clamp(19px,1.6vw,25px);line-height:1.32;letter-spacing:-.012em;margin-top:28px;max-width:36ch}
+dl{margin-top:36px;border-bottom:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:1fr 2fr;gap:var(--g);padding:13px 0;border-top:1px solid var(--line)}
+dt{color:var(--grey)}
+
+.books h2{grid-column:1/7;align-self:end;margin-bottom:clamp(28px,7vh,72px)}
+.shelf{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);list-style:none}
+.shelf li{height:clamp(220px,40vh,420px);padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper);border:1px solid var(--ink)}
+.shelf b{font-size:clamp(72px,9.5vw,160px);line-height:.75;letter-spacing:-.07em;margin-left:-.04em}
+.shelf li:nth-child(1){background:var(--blue);border-color:var(--blue);color:#fff}
+.shelf li:nth-child(4){background:var(--ink);color:#fff}
+
+.contact{background:var(--blue);color:#fff;border-color:var(--blue)!important}
+.contact .btn{background:transparent;border-color:#fff}
+.contact .btn.solid,.contact .btn:hover{background:#fff;color:var(--blue)}
+.contact .btn.solid:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.contact .btns{margin-top:36px}
+
+/* when the figure reaches the intro, give the intro its own ground */
+@media(max-aspect-ratio:3/2){.intro{grid-column:1/-1;background:var(--paper);border-top:1px solid var(--line);margin:0 calc(var(--g)*-1) calc(var(--g)*-1);padding:20px var(--g) var(--g)}.intro p{max-width:34ch}.intro .btns{margin-top:18px}}
+@media(max-width:760px){
+  .hero h1{white-space:normal;font-size:18.2vw;line-height:.86;top:calc(60px + 20px)}
+  .left,.right,.books h2{grid-column:1/-1}
+  .text,.books h2{padding-top:44svh}
+  .books h2{margin-bottom:24px}
+  .big{font-size:clamp(38px,12vw,60px)}h2{font-size:clamp(38px,12vw,60px)}
+  .lede{margin-top:18px}dl{margin-top:24px}
+  .shelf{gap:10px}.shelf li{height:150px;padding:10px;font-size:14px;line-height:1.15}
+  nav{font-size:15px}
+}
+@media(max-width:760px) and (max-height:739px){.text,.books h2{padding-top:33svh}.contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#projects">Projects</a><a href="#books">Books</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></header>
+
+<main>
+<section class="hero" id="top">
+  <h1>HELLO, I'M AARAV</h1>
+  <div class="intro">
+    <p>I study applied math at UNC Chapel Hill, follow markets and build software on the side.</p>
+    <div class="btns">
+      <a class="btn solid" href="#" target="_blank" rel="noopener">CV <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
+      <a class="btn" href="https://linkedin.com/in/aarav-parakh" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="text right">
+    <h2>Projects</h2>
+    <h3 class="big">Command-K</h3>
+    <p class="lede">An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p>
+    <dl><div><dt>Platform</dt><dd>macOS</dd></div><div><dt>Built with</dt><dd>Swift, SwiftUI, Gemini API</dd></div></dl>
+  </div>
+</section>
+
+<section class="books" id="books">
+  <h2>Books that stuck</h2>
+  <!-- Replace "Title to come" with a real title and author -->
+  <ol class="shelf">
+    <li><span>Title to come</span><b aria-hidden="true">1</b></li>
+    <li><span>Title to come</span><b aria-hidden="true">2</b></li>
+    <li><span>Title to come</span><b aria-hidden="true">3</b></li>
+    <li><span>Title to come</span><b aria-hidden="true">4</b></li>
+  </ol>
+</section>
+
+<section id="blog">
+  <div class="text left">
+    <h2>Blog</h2>
+    <h3 class="big">The Rise of Neobanks</h3>
+    <p class="lede">What digital banks mean for traditional ones: the openings and the challenges.</p>
+    <dl><div><dt>Written</dt><dd>2025</dd></div></dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="text left">
+    <h2>Making something? Tell me about it.</h2>
+    <div class="btns">
+      <a class="btn solid" href="#contact">aparakh [@] unc [.] edu</a>
+      <a class="btn" href="https://linkedin.com/in/aarav-parakh" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const secs=[...document.querySelectorAll('section')],h1=document.querySelector('h1'),root=document.documentElement;
+const tint=()=>root.classList.toggle('on-blue',secs[4].getBoundingClientRect().top<30);
+addEventListener('scroll',tint,{passive:true});tint();
+
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true});
+if(!gl)return;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The portrait: the original front-face dots, untouched. Int16 position, Int8 normal, Uint8 tone per dot. */
+const raw=Uint8Array.from(atob('__BLOB__'),c=>c.charCodeAt(0));
+const N=raw.length/10,XYZ=new Int16Array(raw.buffer,0,N*3),NRM=new Int8Array(raw.buffer,N*6,N*3),TONE=new Uint8Array(raw.buffer,N*9,N);
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const seed=new Float32Array(N);
+const face=new Float32Array(N*7);
+for(let i=0;i<N;i++){for(let j=0;j<3;j++){face[i*7+j]=XYZ[i*3+j]/8000;face[i*7+3+j]=NRM[i*3+j]/127}face[i*7+6]=TONE[i]/255;seed[i]=R()}
+
+/* The other forms use the same number of dots. Each maker returns [x,y,z, nx,ny,nz, tone]. */
+const tilt=(v,ax,az)=>{
+  const o=v.slice();
+  for(const b of [0,3]){
+    let x=o[b],y=o[b+1],z=o[b+2],c=Math.cos(az),n=Math.sin(az);
+    [x,y]=[c*x-n*y,n*x+c*y];c=Math.cos(ax);n=Math.sin(ax);
+    [y,z]=[c*y-n*z,n*y+c*z];o[b]=x;o[b+1]=y;o[b+2]=z;
+  }return o};
+const lit=(x,y,z)=>Math.max(0,-.5*x+.6*y+.62*z);
+
+/* looped square, as a tube */
+const A=.3,L=.27,TUBE=.115,LINE=2*(A+L),ARC=1.5*Math.PI*L;
+const command=()=>{
+  let u=R()*4*(LINE+ARC),x,y,nx,ny;
+  if(u<4*LINE){const e=u/LINE|0,t=(u%LINE)-A-L,o=e%2?A:-A;if(e<2){x=t;y=o;nx=0;ny=1}else{x=o;y=t;nx=1;ny=0}}
+  else{u-=4*LINE;const e=u/ARC|0,a=(u%ARC)/L-Math.PI/2,sx=e%2?1:-1,sy=e<2?1:-1;
+    nx=Math.cos(a)*sx;ny=Math.sin(a)*sy;x=sx*(A+L)+L*nx;y=sy*(A+L)+L*ny}
+  const w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w);nx*=c;ny*=c;
+  return [x+TUBE*nx,y+TUBE*ny,TUBE*z,nx,ny,z,.12+.6*lit(nx,ny,z)];
+};
+
+/* open book: two bowed pages with lines of text, over a block of page edges */
+const bow=x=>.3*Math.sin(Math.PI*Math.pow(x,.55))*(1-.25*x);
+const book=()=>{
+  const side=R()<.5?-1:1,x=R(),H=.68;let v;
+  if(R()<.8){
+    const y=(R()*2-1)*H,d=(bow(Math.min(1,x+.01))-bow(Math.max(0,x-.01)))/.02,l=Math.hypot(d,1);
+    const row=(H-y)/.105,r=Math.floor(row),end=r===11||r===5?.55:.87;
+    const text=r>0&&r<12&&row%1<.42&&x>.13&&x<end;
+    v=[side*x,y,bow(x),-side*d/l,0,1/l,text?.1:.5+.24*(1/l)-.35*Math.exp(-x*14)];
+  }else{
+    const depth=R();
+    if(R()<.7)v=[side*x,-H,bow(x)-depth*.16,0,-1,.15,depth*8%1<.4?.16:.46];
+    else v=[side,(R()*2-1)*H,bow(1)-depth*.16,side,0,.2,depth*8%1<.4?.16:.46];
+  }
+  return tilt(v,-.72,.1);
+};
+
+/* bank card: chip, plain face, thin edge */
+const card=()=>{
+  const X=.98,Y=.618,Q=.09,D=.035;let x,y;
+  if(R()<.07){
+    const a=R()*Math.PI*2,c=Math.cos(a),n=Math.sin(a),m=Math.max(Math.abs(c)/X,Math.abs(n)/Y);
+    x=c/m;y=n/m;
+    const ex=Math.abs(x)>X-.001;
+    const cx=Math.max(0,Math.abs(x)-X+Q),cy=Math.max(0,Math.abs(y)-Y+Q);
+    if(cx&&cy){const l=Math.hypot(cx,cy);x=Math.sign(x)*(X-Q+cx/l*Q);y=Math.sign(y)*(Y-Q+cy/l*Q)}
+    return tilt([x,y,(R()*2-1)*D,ex?Math.sign(x):0,ex?0:Math.sign(y),.3,.72],-.42,.2);
+  }
+  do{x=(R()*2-1)*X;y=(R()*2-1)*Y}while(Math.hypot(Math.max(0,Math.abs(x)-X+Q),Math.max(0,Math.abs(y)-Y+Q))>Q);
+  const cx=x+.62,cy=y-.08,chip=Math.abs(cx)<.15&&Math.abs(cy)<.115;
+  const cut=chip&&(Math.abs(Math.abs(cy)-.04)<.007||(Math.abs(cx)<.007&&Math.abs(cy)>.04)||(Math.abs(Math.abs(cx)-.07)<.007&&Math.abs(cy)<.04));
+  const wx=x-.55,wy=y-.08,wr=Math.hypot(wx,wy),wave=wx>0&&Math.abs(Math.atan2(wy,wx))<.75&&[.08,.14,.2].some(r=>Math.abs(wr-r)<.013);
+  return tilt([x,y,D,0,0,1,chip?(cut?.1:.86):wave?.95:.36+.09*(x+y)],-.42,.2);
+};
+const make=f=>{const o=new Float32Array(N*7);for(let i=0;i<N;i++)o.set(f(),i*7);return o};
+
+const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`
+attribute vec3 pa,na,pb,nb;attribute float ta,tb,sd;
+uniform float fa,fb,mixk,boom,mask,time,yaw,pitch,scale,push,aspect,px;uniform vec2 off,mouse;
+varying vec3 col;varying float al;
+void main(){
+  /* each dot leaves and lands at its own moment */
+  float lag=fract(sd*17.)*.45,kk=smoothstep(lag,lag+.55,mixk),fly=4.*kk*(1.-kk);
+  vec3 p=mix(pa,pb,kk),m=mix(na,nb,kk);m/=max(length(m),.001);
+  float tone=mix(ta,tb,kk),isface=mix(fa,fb,kk);
+  vec3 v=p+.006*vec3(sin(time*1.3+sd*40.),cos(time*1.1+sd*71.),sin(time+sd*23.));
+  vec3 dir=vec3(sin(sd*91.),cos(sd*57.),sin(sd*33.));
+  v+=dir*fly*(.12+.3*fract(sd*13.));
+  float c=cos(yaw),s=sin(yaw);v.xz=mat2(c,-s,s,c)*v.xz;m.xz=mat2(c,-s,s,c)*m.xz;
+  c=cos(pitch);s=sin(pitch);v.yz=mat2(c,-s,s,c)*v.yz;m.yz=mat2(c,-s,s,c)*m.yz;
+  float rim=pow(1.-clamp(abs(m.z),0.,1.),2.5);
+  float per=4./(4.-v.z);
+  vec2 xy=v.xy*per*scale;xy.x/=aspect;xy+=off;
+  vec2 d=xy-mouse;d.x*=aspect;
+  float f=push*exp(-dot(d,d)/.018);
+  xy+=vec2(d.x/aspect,d.y)*f*1.3+dir.xy*f*.07;
+  float body=mix(1.,smoothstep(-.35,-.8,p.y),isface);
+  gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
+  gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
+  float k=clamp(tone+.12*rim,0.,1.);
+  vec3 lo=vec3(.07,.12,.27),mid=mix(vec3(.36,.55,.93),vec3(.20,.45,1.),body),hi=vec3(.95,.97,1.);
+  col=k<.5?mix(lo,mid,k*2.):mix(mid,hi,k*2.-1.);
+  float foot=mix(1.,smoothstep(-1.82,-1.25,p.y),isface);
+  al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
+  al*=(1.-clamp(f,0.,1.)*.7)*(1.-boom*smoothstep(.45,.8,p.y)*.65*isface);
+  if(mask>.5){col=mix(vec3(.043,.043,.039),col,.6);al=step(-.15,m.z)*mix(1.,smoothstep(-1.6,-1.1,p.y),isface)*(1.-clamp(fly*3.,0.,1.))*(1.-boom*mix(1.,smoothstep(.5,.85,p.y),isface));}
+}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`
+precision mediump float;varying vec3 col;varying float al;
+void main(){float r=length(gl_PointCoord-.5);float a=al*smoothstep(.5,.28,r);if(a<.04)discard;gl_FragColor=vec4(col*a,a);}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
+const at={};['pa','na','ta','pb','nb','tb','sd'].forEach(n=>{at[n]=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(at[n])});
+buf(seed);gl.vertexAttribPointer(at.sd,1,gl.FLOAT,false,0,0);
+const faceBuf=buf(face),forms=[faceBuf,buf(make(command)),buf(make(book)),buf(make(card)),faceBuf];
+const aim=(b,x)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(at['p'+x],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(at['n'+x],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(at['t'+x],1,gl.FLOAT,false,28,24)};
+const U={};['fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+gl.enable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+
+let W,H,dpr;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};
+size();addEventListener('resize',size);
+let mx=9,my=9,push=0,want=0;
+addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/H*2;want=1});
+document.addEventListener('pointerleave',()=>want=0);
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')want=0});
+
+/* one pose per section: x, y, size, turn. The hero y is worked out from the headline. */
+const wide=[[.2,0,.55,0],[-.5,-.03,.68,.35],[.5,.42,.46,-.15],[.48,-.02,.7,-.3],[.5,-.12,.6,0]];
+const small=[[0,0,.72,0],[0,.42,.66,.35],[0,.42,.72,-.15],[0,.42,.74,-.3],[0,.28,.62,0]];
+const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+let P=-1;
+function frame(ms){
+  const t=still?0:ms/1000,max=root.scrollHeight-innerHeight,tops=secs.map(e=>Math.min(e.offsetTop,max));
+  let i=0;while(i<3&&scrollY>=tops[i+1])i++;
+  let goal=i+sm((scrollY-tops[i])/(tops[i+1]-tops[i]));
+  if(still)goal=Math.round(goal);
+  P=still||P<0?goal:P+(goal-P)*.09;
+  if(Math.abs(goal-P)<.0005)P=goal;
+  i=Math.min(3,Math.floor(P));const k=P-i;
+  const phone=W<=760,set=phone?small:wide,asp=W/H,fit=Math.min(1,asp*1.1);
+  const y0=(1-2*(h1.offsetTop+h1.offsetHeight*(phone?.93:.74))/H)-1.14*set[0][2]*fit;
+  /* keep the forms inside their half of a narrow window, and inside the top of a short phone */
+  const short=phone&&H<740,cap=phone?9:.42*asp/fit;
+  const at0=(j,c)=>{const v=set[j][c],form=j>0&&j<4;
+    if(short&&j===4&&c<3)return [0,.36,.48][c];
+    if(c===1)return j===0?y0:short&&form?.5:v;
+    if(c===2&&form)return Math.min(short?v*.72:v,cap);
+    return v};
+  const [ox,oy,sc,turn]=[0,1,2,3].map(c=>at0(i,c)+(at0(i+1,c)-at0(i,c))*k),sy=sc*fit;
+  push+=(want-push)*.08;
+  aim(forms[i],'a');aim(forms[i+1],'b');
+  gl.uniform1f(U.fa,i===0?1:0);gl.uniform1f(U.fb,i===3?1:0);gl.uniform1f(U.mixk,k);
+  gl.uniform1f(U.time,t);
+  gl.uniform1f(U.yaw,turn+(want&&!still?mx*.34:Math.sin(t*.4)*.18));
+  gl.uniform1f(U.pitch,want&&!still?-my*.05:0);
+  gl.uniform1f(U.scale,sy);gl.uniform1f(U.push,still?0:push);gl.uniform1f(U.aspect,asp);
+  gl.uniform1f(U.px,Math.max(1.4,H*sy/230)*dpr);
+  gl.uniform2f(U.off,ox,oy);gl.uniform2f(U.mouse,mx,my);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  /* drop the solid backing while the cursor is breaking up the head, so the letters show */
+  gl.uniform1f(U.boom,still?0:push*sm((1-Math.hypot((mx-ox)*asp,my-oy-.25))/.35));
+  gl.uniform1f(U.mask,1);gl.drawArrays(gl.POINTS,0,N);
+  gl.uniform1f(U.mask,0);gl.drawArrays(gl.POINTS,0,N);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+__GLIDE__
+</script>
+</body>
+</html>
