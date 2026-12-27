@@ -1,6 +1,7 @@
 # made by build.py, not needed in the history
 colors.html
 preview.html
+public/
 # old backups, replaced by this git history
 versions/
 __pycache__/

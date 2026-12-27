@@ -18,6 +18,7 @@ The whole site is one file, `index.html`. Open it in a browser and it works, wit
 | `portrait.bin` | The portrait's dots. |
 | `collar.py` | Labels the dots as skin, shirt or jacket. Only needed if the portrait changes. |
 | `glasses.py` | Fits the glasses to the nose. Already applied, kept for reference. |
+| `vercel.json` | Tells Vercel to rebuild the site after every change. |
 | `build.py` | Puts everything together into `index.html`. |
 
 ## How to change something
@@ -34,9 +35,13 @@ git commit -m "Add post about ..."
 
 To try the other color schemes, run `python3 build.py --colors` and open `colors.html`.
 
+## Editing on GitHub
+
+You can also edit `posts/`, `content.json` or `palettes.json` right on GitHub, even from a phone. Every change to `main` makes Vercel rebuild the site (see `vercel.json`), and it is live a minute or so later. If a change has a mistake that breaks the build, the site stays as it was.
+
 ## Looking back
 
-[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v21`.
+[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v22`.
 
 ```
 git log --oneline              list every change

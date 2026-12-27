@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 27, 2026
 
+### v22: Rebuild the site automatically
+
+Editing a post or project on GitHub now updates the live site by itself. Only the finished page is published, not the source files.
+
 ### v21: Add space under Blog and Projects
 
 The section headings no longer crowd the title below them. The page also now shows the latest edits to the first blog post.

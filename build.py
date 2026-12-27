@@ -120,6 +120,6 @@ document.querySelectorAll('.look').forEach(b=>b.onclick=()=>{document.documentEl
 def hashes(tag):
     return ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(rf'<{tag}>(.*?)</{tag}>', html, re.S))
 html = html.replace('__CSP__', f"default-src 'none'; script-src {hashes('script')}; style-src {hashes('style')}; img-src data:; base-uri 'none'; form-action 'none'")
-assert '\u2014' not in html
+assert '\u2014' not in (here / 'src.html').read_text()  # posts and projects may use any punctuation
 (here / ('colors.html' if colors else 'preview.html' if preview else 'index.html')).write_text(html)
 print(keep, 'dots,', len(html), 'bytes')
