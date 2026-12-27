@@ -11,7 +11,8 @@ page = (orig / 'index.html').read_text()
 raw = base64.b64decode(re.search(r"atob\('([^']+)'\)", page).group(1))
 n = len(raw) // 10
 keep = 109327  # the front-face dots; the rest were only drawn for turned heads
-blob = raw[:keep*6] + raw[n*6:n*6+keep*3] + raw[n*9:n*9+keep]
+blob = (here / 'portrait.bin').read_bytes()  # written by collar.py: same dots, plus skin, shirt or jacket labels
+assert len(blob) == keep * 11 and blob[:keep*6] == raw[:keep*6], 'portrait.bin does not match the original dots'
 html = (here / 'src.html').read_text()
 
 content = json.loads((here / 'content.json').read_text())

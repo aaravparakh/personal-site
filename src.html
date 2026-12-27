@@ -162,13 +162,13 @@ const cv=document.getElementById('c'),gl=cv.getContext('webgl',{alpha:true,premu
 if(!gl)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* The portrait: the original front-face dots, untouched. Int16 position, Int8 normal, Uint8 tone per dot. */
+/* The portrait: the original front-face dots, positions untouched. Int16 position, Int8 normal, Uint8 tone, Uint8 label (0 skin, 1 shirt, 2 jacket) per dot. */
 const raw=Uint8Array.from(atob('__BLOB__'),c=>c.charCodeAt(0));
-const N=raw.length/10,XYZ=new Int16Array(raw.buffer,0,N*3),NRM=new Int8Array(raw.buffer,N*6,N*3),TONE=new Uint8Array(raw.buffer,N*9,N);
+const N=raw.length/11,XYZ=new Int16Array(raw.buffer,0,N*3),NRM=new Int8Array(raw.buffer,N*6,N*3),TONE=new Uint8Array(raw.buffer,N*9,N),CLOTH=new Uint8Array(raw.buffer,N*10,N);
 let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
 const seed=new Float32Array(N);
 const face=new Float32Array(N*7);
-for(let i=0;i<N;i++){for(let j=0;j<3;j++){face[i*7+j]=XYZ[i*3+j]/8000;face[i*7+3+j]=NRM[i*3+j]/127}face[i*7+6]=TONE[i]/255;seed[i]=R()}
+for(let i=0;i<N;i++){for(let j=0;j<3;j++){face[i*7+j]=XYZ[i*3+j]/8000;face[i*7+3+j]=NRM[i*3+j]/127}face[i*7+6]=TONE[i]/255+4*CLOTH[i];seed[i]=R()}
 
 /* The other forms use the same number of dots. Each maker returns [x,y,z, nx,ny,nz, tone]. */
 const tilt=(v,ax,az)=>{
@@ -210,8 +210,9 @@ void main(){
   /* each dot leaves and lands at its own moment */
   float lag=fract(sd*17.)*.45,kk=smoothstep(lag,lag+.55,mixk),fly=4.*kk*(1.-kk);
   vec3 p=mix(pa,pb,kk),m=mix(na,nb,kk);m/=max(length(m),.001);
-  /* a tone of 2 or more marks a copper dot */
-  float ca=step(1.5,ta),cb=step(1.5,tb),copper=mix(ca,cb,kk),tone=mix(ta-2.*ca,tb-2.*cb,kk),isface=mix(fa,fb,kk);
+  /* portrait dots carry their label as steps of 4 in the tone; a tone of 2 or more marks a copper dot */
+  float ga=floor(ta/4.),gb=floor(tb/4.),lab=fa>.5?ga:gb,ra=ta-4.*ga,rb=tb-4.*gb,shirt=step(.5,lab)*step(lab,1.5),jacket=step(1.5,lab);
+  float ca=step(1.5,ra),cb=step(1.5,rb),copper=mix(ca,cb,kk),tone=mix(ra-2.*ca,rb-2.*cb,kk),isface=mix(fa,fb,kk);
   vec3 v=p+.006*vec3(sin(time*1.3+sd*40.),cos(time*1.1+sd*71.),sin(time+sd*23.));
   vec3 dir=vec3(sin(sd*91.),cos(sd*57.),sin(sd*33.));
   v+=dir*fly*(.12+.3*fract(sd*13.));
@@ -226,21 +227,19 @@ void main(){
   float body=mix(1.,smoothstep(-.35,-.8,p.y),isface);
   gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
   gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
-  float k=clamp(tone+.12*rim,0.,1.);
+  float k=clamp(tone+.12*rim*(1.-shirt*isface),0.,1.);
   /* pine base, copper accent. In the portrait the suit is pine and the skin a muted warm tone, its complement. */
   vec3 lo=mix(mix(vec3(.03,.13,.10),vec3(.06,.20,.16),night),mix(vec3(.06,.10,.085),vec3(.12,.18,.155),night),isface);
-  /* skin runs down the open collar in a V; everything else below the jaw is cloth */
-  float vee=clamp((-.42-p.y)/.68,0.,1.),neck=smoothstep(-.02,.02,p.x-mix(-.34,.06,vee))*smoothstep(-.02,.02,mix(.32,.12,vee)-p.x)*step(-1.1,p.y);
-  float cloth=smoothstep(-.35,-.42,p.y)*(1.-neck);
+  lo=mix(lo,vec3(.33,.37,.35),shirt*isface);
   vec3 suit=mix(vec3(.12,.30,.24),vec3(.18,.38,.31),night),skin=mix(vec3(.62,.49,.41),vec3(.67,.54,.46),night);
-  vec3 mid=mix(mix(vec3(.13,.42,.33),vec3(.29,.60,.49),night),mix(skin,suit,cloth),isface);
+  vec3 mid=mix(mix(vec3(.13,.42,.33),vec3(.29,.60,.49),night),mix(mix(skin,suit,jacket),vec3(.70,.73,.71),shirt),isface);
   vec3 hi=vec3(.97,.965,.95),warm=mix(vec3(.69,.31,.15),vec3(.91,.58,.37),night);
   col=k<.5?mix(lo,mid,k*2.):mix(mid,hi,k*2.-1.);
   col=mix(col,k<.5?warm*(.45+1.1*k):mix(warm,hi,(k-.5)*.9),copper);
   float foot=mix(1.,smoothstep(-1.82,-1.25,p.y),isface);
   al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
   al*=(1.-clamp(f,0.,1.)*.7)*(1.-boom*smoothstep(.45,.8,p.y)*.65*isface);
-  if(mask>.5){col=mix(vec3(.043,.043,.039),col,.6);al=step(-.15,m.z)*mix(1.,smoothstep(-1.6,-1.1,p.y),isface)*(1.-clamp(fly*3.,0.,1.))*(1.-boom*mix(1.,smoothstep(.5,.85,p.y),isface));}
+  if(mask>.5){col=mix(vec3(.043,.043,.039),col,mix(.6,.92,shirt*isface));al=step(-.15,m.z)*mix(1.,smoothstep(-1.6,-1.1,p.y),isface)*(1.-clamp(fly*3.,0.,1.))*(1.-boom*mix(1.,smoothstep(.5,.85,p.y),isface));}
   al*=show;
 }`));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`
