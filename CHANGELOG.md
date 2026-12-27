@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 27, 2026
 
+### v20: Fit the glasses to the nose
+
+The right side of the frame cut across the nose, and the glasses slid sideways when the head turned. The frame now goes around the nose evenly and stays in place.
+
 ### v19: Add a README and changelog, and simplify the build
 
 The site now builds from this folder alone. The finished page is exactly the same as v18.

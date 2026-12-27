@@ -242,7 +242,7 @@ const cv=document.getElementById('c'),gl=cv.getContext('webgl',{alpha:true,premu
 if(!gl)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* The portrait: the original front-face dots, positions untouched. Int16 position, Int8 normal, Uint8 tone, Uint8 label (0 skin, 1 shirt, 2 jacket) per dot. */
+/* The portrait: the original front-face dots, positions untouched. Int16 position, Int8 normal, Uint8 tone, Uint8 label (0 skin, 1 shirt, 2 jacket, 3 glasses) per dot. */
 const raw=Uint8Array.from(atob('__BLOB__'),c=>c.charCodeAt(0));
 const N=raw.length/11,XYZ=new Int16Array(raw.buffer,0,N*3),NRM=new Int8Array(raw.buffer,N*6,N*3),TONE=new Uint8Array(raw.buffer,N*9,N),CLOTH=new Uint8Array(raw.buffer,N*10,N);
 let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
@@ -291,7 +291,7 @@ void main(){
   float lag=fract(sd*17.)*.45,kk=smoothstep(lag,lag+.55,mixk),fly=4.*kk*(1.-kk);
   vec3 p=mix(pa,pb,kk),m=mix(na,nb,kk);m/=max(length(m),.001);
   /* portrait dots carry their label as steps of 4 in the tone; a tone of 2 or more marks a copper dot */
-  float ga=floor(ta/4.),gb=floor(tb/4.),lab=fa>.5?ga:gb,ra=ta-4.*ga,rb=tb-4.*gb,shirt=step(.5,lab)*step(lab,1.5),jacket=step(1.5,lab);
+  float ga=floor(ta/4.),gb=floor(tb/4.),lab=fa>.5?ga:gb,ra=ta-4.*ga,rb=tb-4.*gb,shirt=step(.5,lab)*step(lab,1.5),jacket=step(1.5,lab)*step(lab,2.5),glasses=step(2.5,lab);
   float ca=step(1.5,ra),cb=step(1.5,rb),copper=mix(ca,cb,kk),tone=mix(ra-2.*ca,rb-2.*cb,kk),isface=mix(fa,fb,kk);
   vec3 v=p+.006*vec3(sin(time*1.3+sd*40.),cos(time*1.1+sd*71.),sin(time+sd*23.));
   vec3 dir=vec3(sin(sd*91.),cos(sd*57.),sin(sd*33.));
@@ -306,7 +306,7 @@ void main(){
   float f=push*exp(-dot(d,d)/.018);
   xy+=vec2(d.x/aspect,d.y)*f*1.3+dir.xy*f*.07;
   float body=mix(1.,smoothstep(-.35,-.8,p.y),isface);
-  gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
+  gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.)-.042*glasses*isface,1.);  /* glasses draw over the skin they rest on */
   gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
   float k=clamp(tone+.12*rim*(1.-shirt*isface),0.,1.);
   /* the palette colors the jacket and the forms; skin and shirt stay natural in every palette */

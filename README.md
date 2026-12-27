@@ -17,6 +17,7 @@ The whole site is one file, `index.html`. Open it in a browser and it works, wit
 | `scroll.js` | Makes scrolling settle on a section and the menu links glide. |
 | `portrait.bin` | The portrait's dots. |
 | `collar.py` | Labels the dots as skin, shirt or jacket. Only needed if the portrait changes. |
+| `glasses.py` | Fits the glasses to the nose. Already applied, kept for reference. |
 | `build.py` | Puts everything together into `index.html`. |
 
 ## How to change something
@@ -35,7 +36,7 @@ To try the other color schemes, run `python3 build.py --colors` and open `colors
 
 ## Looking back
 
-[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v19`.
+[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v20`.
 
 ```
 git log --oneline              list every change
