@@ -1,0 +1,11 @@
+{
+  "projects": [
+    {
+      "title": "Command-K",
+      "summary": "An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.",
+      "built_with": "Swift, SwiftUI, Gemini API",
+      "github": "https://github.com/aaravparakh/CommandK"
+    }
+  ],
+  "notes": []
+}

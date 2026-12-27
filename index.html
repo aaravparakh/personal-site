@@ -48,17 +48,46 @@ dl{margin-top:36px;border-bottom:1px solid var(--line)}
 dl div{display:grid;grid-template-columns:1fr 2fr;gap:var(--g);padding:13px 0;border-top:1px solid var(--line)}
 dt{color:var(--grey)}
 
+/* swipeable slides */
+.track{display:flex;align-items:flex-start;gap:var(--g);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -5px;padding:0 5px 5px;scroll-padding:0 5px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide .btns{margin-top:22px}.slide dl{margin-top:28px}
+.bar{display:flex;align-items:center;gap:10px;margin-top:20px;min-height:44px}
+.step{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.step svg{width:16px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+.step:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.step:disabled{opacity:.25;cursor:default}
+.count{margin-left:6px;font-variant-numeric:tabular-nums}
+.link{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.link:hover{color:var(--blue)}
+.bar .step~.link{margin-left:auto}
+button.btn{color:inherit;cursor:pointer;font-family:inherit}button.btn.solid,button.btn:hover{color:#fff}
+
+/* everything in one list, and the note reader */
+dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;background:var(--paper);color:var(--ink);padding:0 var(--g) 60px;overscroll-behavior:contain}
+.dtop{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--paper);padding:10px 0;margin-bottom:3vh}
+.all{list-style:none;margin-top:clamp(28px,6vh,60px);border-bottom:1px solid var(--line)}
+.all li{display:grid;grid-template-columns:5fr 5fr 2fr;gap:12px var(--g);align-items:start;padding:24px 0;border-top:1px solid var(--line)}
+.all button.name{font:inherit;font-size:clamp(28px,3.2vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1;text-align:left;color:var(--blue);background:none;border:0;cursor:pointer}
+.all .name:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.all p{max-width:46ch}.all .link{padding:0;justify-self:start}
+.note{max-width:62ch;font-size:20px;line-height:1.5}.note h2{margin-bottom:32px}.note p+p{margin-top:1.1em}
+.when{color:var(--grey);margin-top:14px}
+html:has(dialog[open]){overflow:hidden}
+
 /* when the figure reaches the intro, give the intro its own ground */
 @media(max-aspect-ratio:3/2){.intro{grid-column:1/-1;background:var(--paper);border-top:1px solid var(--line);margin:0 calc(var(--g)*-1) calc(var(--g)*-1);padding:20px var(--g) var(--g)}.intro p{max-width:34ch}.intro .btns{margin-top:18px}}
 @media(max-width:760px){
   .hero h1{white-space:normal;font-size:18.2vw;line-height:.86;top:calc(60px + 20px)}
   .left,.right{grid-column:1/-1}
-  .text{padding-top:44svh}
+  .text{padding-top:35svh}#contact .text{padding-top:44svh}
   .big{font-size:clamp(38px,12vw,60px)}h2{font-size:clamp(38px,12vw,60px)}
   .lede{margin-top:18px}dl{margin-top:24px}
   nav{font-size:15px}
+  .slide dl{margin-top:20px}.all li{grid-template-columns:1fr}
 }
-@media(max-width:760px) and (max-height:739px){.text{padding-top:33svh}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(max-width:760px) and (max-height:739px){.text{padding-top:27svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -81,16 +110,19 @@ dt{color:var(--grey)}
 <section id="projects">
   <div class="text right">
     <h2>Projects</h2>
-    <h3 class="big">Command-K</h3>
-    <p class="lede">An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p>
-    <dl><div><dt>Platform</dt><dd>macOS</dd></div><div><dt>Built with</dt><dd>Swift, SwiftUI, Gemini API</dd></div></dl>
+    <div class="track" tabindex="0" role="group" aria-label="Projects">
+      <article class="slide"><h3 class="big">Command-K</h3><p class="lede">An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><div class="btns"><a class="btn solid" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live. <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a></div><dl><div><dt>Built with</dt><dd>Swift, SwiftUI, Gemini API</dd></div></dl></article>
+    </div>
+    <div class="bar">
+      <button class="link" data-open="all-projects">All projects</button>
+    </div>
   </div>
 </section>
 
 <section id="notes">
   <div class="text left">
     <h2>Notes</h2>
-    <p class="lede">Short notes on what I'm reading, building or changing my mind about. The first one is coming soon.</p>
+    <p class="lede">Short notes on what I&#x27;m reading, building or changing my mind about. The first one is coming soon.</p>
   </div>
 </section>
 
@@ -104,6 +136,8 @@ dt{color:var(--grey)}
   </div>
 </section>
 </main>
+
+<dialog id="all-projects" aria-label="All projects"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All projects</h2><ol class="all"><li><button class="name" data-go="projects:0">Command-K</button><p>An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><a class="link" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live.</a></li></ol></dialog>
 
 <script>
 (()=>{
@@ -216,7 +250,7 @@ addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')want=0});
 
 /* one pose per section: x, y, size, turn. The hero y is worked out from the headline. */
 const wide=[[.2,0,.55,0],[-.5,-.03,.68,.35],[.48,-.02,.72,-.2],[.5,-.12,.6,0]];
-const small=[[0,0,.72,0],[0,.42,.66,.35],[0,.42,.72,-.15],[0,.28,.62,0]];
+const small=[[0,0,.72,0],[0,.47,.56,.35],[0,.47,.62,-.15],[0,.28,.62,0]];
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 let P=-1;
 function frame(ms){
@@ -234,7 +268,7 @@ function frame(ms){
   const at0=(j,c)=>{const v=set[j][c],form=j>0&&j<3;
     if(short&&j===3&&c<3)return [0,.36,.48][c];
     if(c===1)return j===0?y0:short&&form?.5:v;
-    if(c===2&&form)return Math.min(short?v*.72:v,cap);
+    if(c===2&&form)return Math.min(short?v*.85:v,cap);
     return v};
   const [ox,oy,sc,turn]=[0,1,2,3].map(c=>at0(i,c)+(at0(i+1,c)-at0(i,c))*k),sy=sc*fit;
   push+=(want-push)*.08;
@@ -254,6 +288,33 @@ function frame(ms){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* swipe between projects or notes, and open the full lists */
+(()=>{
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go={};
+  document.querySelectorAll('.track').forEach(track=>{
+    const sec=track.closest('section'),slides=[...track.children],n=slides.length;
+    const [prev,next]=sec.querySelectorAll('.step'),count=sec.querySelector('.count');
+    const at=()=>Math.round(track.scrollLeft/(slides[1]?slides[1].offsetLeft-slides[0].offsetLeft:1));
+    const to=(i,jump)=>{i=Math.max(0,Math.min(n-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:jump||calm?'instant':'smooth'})};
+    go[sec.id]=to;
+    if(n<2)return;
+    const mark=()=>{const i=at();count.textContent=`${i+1} of ${n}`;prev.disabled=i===0;next.disabled=i===n-1};
+    track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+    prev.onclick=()=>to(at()-1);next.onclick=()=>to(at()+1);
+    /* the rest of the section, figure included, can be swiped too */
+    let x=0,y=0,on=false;sec.style.touchAction='pan-y';track.style.touchAction='auto';
+    sec.addEventListener('pointerdown',e=>{on=!e.target.closest('.track,a,button');x=e.clientX;y=e.clientY});
+    sec.addEventListener('pointerup',e=>{const dx=e.clientX-x;if(on&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(e.clientY-y))to(at()+(dx<0?1:-1));on=false});
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-open],[data-close],[data-go]');if(!b)return;
+    if(b.dataset.open)document.getElementById(b.dataset.open).showModal();
+    else{b.closest('dialog').close();if(b.dataset.go){const [id,i]=b.dataset.go.split(':');go[id](+i,true)}}
+  });
 })();
 </script>
 <script>
