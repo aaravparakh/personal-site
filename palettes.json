@@ -1,0 +1,170 @@
+{
+ "use": "pine",
+ "looks": {
+  "pine": {
+   "name": "Pine and copper",
+   "light": {
+    "paper": "#F4F7F5",
+    "ink": "#10231C",
+    "grey": "#55655E",
+    "line": "#D3DDD8",
+    "accent": "#B04E26",
+    "fill": "#B04E26",
+    "on": "#FFFFFF",
+    "second": "#1F5C48",
+    "on2": "#FFFFFF",
+    "metal": "#B04F26",
+    "shadow": "#0F1A16",
+    "suit": "#1F4D3D",
+    "shape": "#216B54"
+   },
+   "dark": {
+    "paper": "#0B1512",
+    "ink": "#EAF0EC",
+    "grey": "#93A49C",
+    "line": "#28392F",
+    "accent": "#E8935F",
+    "fill": "#E8935F",
+    "on": "#10231C",
+    "second": "#7DB79F",
+    "on2": "#10231C",
+    "metal": "#E8945E",
+    "shadow": "#1F2E28",
+    "suit": "#2E614F",
+    "shape": "#4A997D"
+   }
+  },
+  "graphite": {
+   "name": "Graphite and vermilion",
+   "light": {
+    "paper": "#F7F7F5",
+    "ink": "#17181A",
+    "grey": "#5F6368",
+    "line": "#DADBDC",
+    "accent": "#C73A1D",
+    "fill": "#C73A1D",
+    "on": "#FFFFFF",
+    "second": "#3B3F45",
+    "on2": "#FFFFFF",
+    "metal": "#C73A1D",
+    "shadow": "#141516",
+    "suit": "#34373C",
+    "shape": "#5C6168"
+   },
+   "dark": {
+    "paper": "#101113",
+    "ink": "#F0F0EE",
+    "grey": "#9DA1A6",
+    "line": "#2C2F33",
+    "accent": "#FF7A59",
+    "fill": "#FF7A59",
+    "on": "#17181A",
+    "second": "#B4B9C0",
+    "on2": "#17181A",
+    "metal": "#FF7A59",
+    "shadow": "#25272A",
+    "suit": "#474B52",
+    "shape": "#8B9199"
+   }
+  },
+  "indigo": {
+   "name": "Indigo and amber",
+   "light": {
+    "paper": "#F6F6FB",
+    "ink": "#1A1A38",
+    "grey": "#5F6080",
+    "line": "#DBDCEA",
+    "accent": "#3F3BA6",
+    "fill": "#F2A93B",
+    "on": "#1A1A38",
+    "second": "#34327A",
+    "on2": "#FFFFFF",
+    "metal": "#F2A93B",
+    "shadow": "#14142A",
+    "suit": "#2F2D70",
+    "shape": "#4A47B0"
+   },
+   "dark": {
+    "paper": "#0E0E20",
+    "ink": "#EEEEF8",
+    "grey": "#9C9DBD",
+    "line": "#2A2A48",
+    "accent": "#A9A7FF",
+    "fill": "#F5B754",
+    "on": "#1A1A38",
+    "second": "#A9A7FF",
+    "on2": "#1A1A38",
+    "metal": "#F5B754",
+    "shadow": "#22223C",
+    "suit": "#45439A",
+    "shape": "#7E7BE0"
+   }
+  },
+  "teal": {
+   "name": "Teal and raspberry",
+   "light": {
+    "paper": "#F3F8F8",
+    "ink": "#0C2529",
+    "grey": "#50666A",
+    "line": "#CFDDDE",
+    "accent": "#B02650",
+    "fill": "#B02650",
+    "on": "#FFFFFF",
+    "second": "#0F5B66",
+    "on2": "#FFFFFF",
+    "metal": "#B02650",
+    "shadow": "#0B1D20",
+    "suit": "#0F4650",
+    "shape": "#1B7C8A"
+   },
+   "dark": {
+    "paper": "#08161A",
+    "ink": "#E8F1F2",
+    "grey": "#8FA6AA",
+    "line": "#22383D",
+    "accent": "#FF8BA5",
+    "fill": "#FF8BA5",
+    "on": "#0C2529",
+    "second": "#6FC0CC",
+    "on2": "#0C2529",
+    "metal": "#FF8BA5",
+    "shadow": "#183036",
+    "suit": "#1C5F6B",
+    "shape": "#45A0AE"
+   }
+  },
+  "mono": {
+   "name": "Black and white",
+   "light": {
+    "paper": "#F8F8F8",
+    "ink": "#111111",
+    "grey": "#5E5E5E",
+    "line": "#DDDDDD",
+    "accent": "#6B6B6B",
+    "fill": "#111111",
+    "on": "#FFFFFF",
+    "second": "#E2E2E2",
+    "on2": "#111111",
+    "metal": "#BDBDBD",
+    "shadow": "#151515",
+    "suit": "#2A2A2A",
+    "shape": "#4A4A4A"
+   },
+   "dark": {
+    "paper": "#0C0C0C",
+    "ink": "#F2F2F2",
+    "grey": "#9A9A9A",
+    "line": "#2B2B2B",
+    "accent": "#9E9E9E",
+    "fill": "#F2F2F2",
+    "on": "#111111",
+    "second": "#3A3A3A",
+    "on2": "#F2F2F2",
+    "metal": "#F2F2F2",
+    "shadow": "#262626",
+    "suit": "#404040",
+    "shape": "#8A8A8A"
+   }
+  }
+ }
+}

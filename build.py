@@ -1,6 +1,7 @@
 """Builds index.html from src.html, the original portrait dots and the scroll script.
 Projects and blog posts come from content.json.
 Run: python3 build.py             writes index.html
+     python3 build.py --colors    writes colors.html, the same site with a color switcher
      python3 build.py --preview   writes preview.html, with sample items to try the swipe
 (needs ../site-original next to this folder)"""
 import base64, hashlib, json, pathlib, re, sys
@@ -124,10 +125,39 @@ glide = glide[:-5] + """  /* keep the reader's place when the window changes siz
   });
 })();"""
 html = html.replace('__GLIDE__', glide)
+# colors: every palette lives in palettes.json, and "use" names the one on the site
+palettes = json.loads((here / 'palettes.json').read_text())
+looks, use = palettes['looks'], palettes['looks'][palettes['use']]
+def light_of(h):
+    v = [int(h[i:i+2], 16) / 255 for i in (1, 3, 5)]
+    v = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in v]
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+for key, look in looks.items():
+    for mode in ('light', 'dark'):
+        c = look[mode]
+        for a, b in (('ink', 'paper'), ('grey', 'paper'), ('accent', 'paper'), ('on', 'fill'), ('on2', 'second')):
+            hi, lo = sorted((light_of(c[a]), light_of(c[b])), reverse=True)
+            assert (hi + .05) / (lo + .05) >= 4.5, f'{key} {mode}: {a} on {b} is hard to read'
+css = lambda c: ';'.join(f'--{k}:{v}' for k, v in c.items())
+colors = '--colors' in sys.argv
+html = html.replace('__LIGHT__', css(use['light'])).replace('__DARK__', css(use['dark']))
+html = html.replace('__PAPER_LIGHT__', use['light']['paper']).replace('__PAPER_DARK__', use['dark']['paper']).replace('__FAVICON__', use['light']['ink'][1:])
+html = html.replace('__LOOKS__\n', (''.join(f':root[data-look={k}]{{{css(v["light"])}}}\n:root.dark[data-look={k}]{{{css(v["dark"])}}}\n' for k, v in looks.items())
+    + ''.join(f'.look[data-look={k}] i:first-child{{background:{v["light"]["suit"]}}}.look[data-look={k}] i:last-of-type{{background:{v["light"]["fill"]}}}\n' for k, v in looks.items())
+    + """.looks{position:fixed;inset:auto 0 0;z-index:6;display:flex;gap:4px;overflow-x:auto;padding:8px var(--g);background:var(--paper);border-top:1px solid var(--ink)}
+.look{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;font:inherit;font-size:15px;color:inherit;background:none;border:1px solid transparent;cursor:pointer}
+.look i{width:16px;height:16px}.look i:last-of-type{margin-right:9px}.look[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+main section{padding-bottom:calc(var(--g) + 62px)}
+""") if colors else '')
+if colors:
+    html = html.replace('</main>', '</main>\n<div class="looks" role="group" aria-label="Color schemes">' + ''.join(f'<button class="look" data-look="{k}" aria-pressed="{str(k == palettes["use"]).lower()}"><i></i><i></i>{e(v["name"])}</button>' for k, v in looks.items()) + """</div>
+<script>
+document.querySelectorAll('.look').forEach(b=>b.onclick=()=>{document.documentElement.dataset.look=b.dataset.look;document.querySelectorAll('.look').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>""")
 # the browser may only run the scripts and styles in this file, and may load nothing from anywhere else
 def hashes(tag):
     return ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(rf'<{tag}>(.*?)</{tag}>', html, re.S))
 html = html.replace('__CSP__', f"default-src 'none'; script-src {hashes('script')}; style-src {hashes('style')}; img-src data:; base-uri 'none'; form-action 'none'")
 assert '\u2014' not in html
-(here / ('preview.html' if preview else 'index.html')).write_text(html)
+(here / ('colors.html' if colors else 'preview.html' if preview else 'index.html')).write_text(html)
 print(n, 'dots in original,', keep, 'kept,', len(html), 'bytes')
