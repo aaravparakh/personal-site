@@ -6,11 +6,31 @@
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
 <meta name="theme-color" content="#F4F7F5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-id+KSPqn3wgl0wF6b0wqGO7sQKB8S6GtYwRc+xH2LGE=' 'sha256-DD/XADlv9DXIyiv8zv0dgPnOm0Yg5z9XOWeI+efe1Q4=' 'sha256-0qtuxIjVhZwpzPVn8nO0kvKIc/ZAKDfA7UmMAlsQRVg=' 'sha256-T6zkG+mzG7lED80aLBVTw/wNwpha51cppt8UgzMk19c='; style-src 'sha256-KKXGQN0Q5hzVmfV9HwxoXsInM/CNkIsN8AQcSMOgw+M='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Aarav Parakh">
+<meta property="og:description" content="Applied math at UNC Chapel Hill. Markets and software on the side.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310231C'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
 <script>
-/* saved choice first, otherwise follow the visitor's device */
-(()=>{let t;try{t=localStorage.getItem('theme')}catch{}
-if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0B1512'}})();
+/* System by default: match the device, and keep matching if it changes. Light or Dark is remembered once picked. */
+(()=>{
+  const root=document.documentElement,device=matchMedia('(prefers-color-scheme: dark)');
+  const read=()=>{try{const t=localStorage.getItem('theme');return t==='light'||t==='dark'?t:'system'}catch{return 'system'}};
+  let mode=read();
+  const paint=()=>{
+    const dark=mode==='system'?device.matches:mode==='dark';
+    root.classList.toggle('dark',dark);
+    document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
+    document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode));
+  };
+  window.setMode=m=>{mode=m;try{m==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',m)}catch{}paint()};
+  device.addEventListener('change',paint);
+  /* keep other open tabs in step */
+  addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){mode=read();paint()}});
+  document.addEventListener('DOMContentLoaded',paint);
+  paint();
+})();
 </script>
 <style>
 :root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--on:#FFFFFF;--pine:#1F5C48;--g:clamp(20px,2.4vw,40px)}
@@ -29,10 +49,15 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);font-size:16px}
 header a{padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
-.theme{width:44px;height:44px;margin:0 -12px 0 -8px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
+.themes{position:relative;margin:0 -12px 0 -8px}
+.theme{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
 .theme svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .theme:hover{color:var(--accent)}
 .theme .moon,.dark .theme .sun{display:none}.dark .theme .moon{display:block}
+#modes{position:absolute;right:0;top:48px;width:148px;padding:6px 0;background:var(--paper);border:1px solid var(--ink)}
+#modes button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 16px;font:inherit;text-align:left;color:inherit;background:none;border:0;cursor:pointer}
+#modes button:hover,#modes button:focus-visible{background:var(--line);outline:0}
+#modes [aria-checked=true]{font-weight:700}#modes [aria-checked=true]::after{content:"";width:9px;height:9px;background:var(--accent)}
 section{position:relative;min-height:100vh;min-height:100svh;padding:calc(60px + var(--g)) var(--g) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-content:end}
 section+section{border-top:1px solid var(--line)}
 section>*{position:relative;z-index:2}
@@ -109,12 +134,13 @@ html:has(dialog[open]){overflow:hidden}
   .slide dl{margin-top:20px}.all li{grid-template-columns:1fr}
 }
 @media(max-width:760px) and (max-height:739px){.text{padding-top:20svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}.shots{width:min(100%,calc(25svh*1.594))}#projects .text{padding-top:16px}#contact .text{padding-top:34svh}#contact .btns{margin-top:20px;gap:8px}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(min-width:761px) and (max-height:700px){h2,.big{font-size:clamp(40px,10.5vh,6.4vw)}.lede{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button class="theme" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M4.900 19.100 6 18M18 6l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg></button></nav></header>
+<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#contact">Contact</a><div class="themes"><button class="theme" aria-label="Light or dark" aria-haspopup="menu" aria-expanded="false" aria-controls="modes"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M4.900 19.100 6 18M18 6l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg></button><div id="modes" role="menu" aria-label="Light or dark" hidden><button role="menuitemradio" tabindex="-1" data-mode="system" aria-checked="true">System</button><button role="menuitemradio" tabindex="-1" data-mode="light" aria-checked="false">Light</button><button role="menuitemradio" tabindex="-1" data-mode="dark" aria-checked="false">Dark</button></div></div></nav></header>
 
 <main>
 <section class="hero" id="top">
@@ -131,7 +157,7 @@ html:has(dialog[open]){overflow:hidden}
   <div class="text left">
     <h2>Blog</h2>
     <div class="track" tabindex="0" role="group" aria-label="Blog">
-      <article class="slide"><h3 class="big">Take the risk or follow the path?</h3><p class="lede">AI is making it easier than ever to build something of your own. I&#x27;m stuck between taking that risk and following the path I was told to follow.</p><div class="btns"><button class="btn solid" data-open="post-0">Read post</button></div><p class="when">December 27, 2026</p></article>
+      <article class="slide"><h3 class="big">Take the risk or follow the path?</h3><p class="lede">AI is making it easier than ever to build something of your own. I&#x27;m stuck between taking that risk and following the path I was told to follow.</p><div class="btns"><button class="btn solid" data-open="post-take-the-risk-or-follow-the-path">Read post</button></div><p class="when">December 27, 2026</p></article>
     </div>
     <div class="bar">
       <button class="link" data-open="all-blog">All posts</button>
@@ -170,8 +196,8 @@ html:has(dialog[open]){overflow:hidden}
 
 <dialog id="shot" aria-label="Screenshot"><div class="dtop"><button class="btn" data-close="1">Close</button></div><div class="zoom"><img alt=""></div></dialog>
 <dialog id="all-projects" aria-label="All projects"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All projects</h2><ol class="all"><li><button class="name" data-go="projects:0">Command-K</button><p>An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><a class="link" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live.</a></li><li><button class="name" data-go="projects:1">Gate200</button><p>Backtests holding Bitcoin and Ethereum only above their 200-day average. The worst drop fell from 76% to 49%. Research only, with fake money.</p><a class="link" href="https://github.com/aaravparakh/gate200-research" target="_blank" rel="noopener">View on GitHub</a></li></ol></dialog>
-<dialog id="all-blog" aria-label="All posts"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All posts</h2><ol class="all"><li><button class="name" data-go="blog:0">Take the risk or follow the path?</button><p>AI is making it easier than ever to build something of your own. I&#x27;m stuck between taking that risk and following the path I was told to follow.</p><button class="link" data-open="post-0">Read post</button></li></ol></dialog>
-<dialog id="post-0" aria-label="Take the risk or follow the path?"><div class="dtop"><button class="btn" data-close="1">Close</button></div><article class="note"><h2>Take the risk or follow the path?</h2><p class="when">December 27, 2026</p><p>Simply put, we’re in the middle of a generational shift. The way we use technology is changing every week, if not every day, with tools coming out that can make your daily workflows better, or even just replace them.</p><p>And as a teenager, the status quo we’ve been told to follow, like go to college, find a 9-5 job, work till you retire, and hope you saved enough to survive till death, just doesn’t feel relevant anymore. It’s gotten harder to get into a good college or find a nice job, but it’s also never been easier to do something of your own. The barrier to entry has dropped a lot.</p><h3>Two types of people</h3><p>There are two types of people in this world: the ones who learn everything before even trying to build something with it, and then there are the people who learn as they go. I figured that out while talking to a friend.</p><p>Today my argument was that coding and building apps is useless without knowing how it works, and that’s why AI has made humanity a lot lazier and incompetent in a sense. One-tapping AI wouldn’t help you know or help you learn.</p><p>His argument was that if you wait till you’ve learned everything to build something, you lose most of it while you’re actually building, or you miss that time opportunity. Which I totally understand.</p><p>But I also think AI has made learning as you go a lot easier nowadays, where you can just one-tap a project and learn the back end through that. Or you can ask it while building, like, “Hey, what does this do? Hey, what does that do? Why does this do this?” And learn that way.</p><p>And this learning thing ties into something bigger for me: whether I’m taking that risk or following a path.</p><h3>The dilemma</h3><p>I’ve never known what kind of person I am. Right now, I don’t know what industry or what work I really want to do and what would feel really fulfilling in life.</p><h3>Two ends of the spectrum</h3><p>There’s this: you build something on your own, and hopefully you take that risk and you fulfill your destiny of leaving a legacy, or leaving something that other people can look to and be like, “Yeah, this guy made that. Yeah, this guy left something that other people can follow.”</p><p>You learn the new technologies and learn things that you can actually build with, not just things you have to memorize. I really like this saying: you don’t want to learn the textbook; you want to learn from the person who wrote the textbook. Like, you want to learn how he wrote it, how to use it, and what to actually learn, not just memorize it.</p><p>And the risk doesn’t have to be about technology. It could be living the van life, where you’re living in a small village, you’re surfing every day, you’re fishing for your own food, and money is the least of your problems. Those people are either the happiest or the least happy. They’re not going to college. They’re not doing the 9-5. Instead of learning the new technologies, they just figured out what fully fulfills them and what life actually means to them. Maybe life isn’t all about technology. Maybe it’s being one with nature.</p><p>Or you live comfortably. You don’t take that risk. It’s going to college, working a 9-5, and just living in an office space the entire time. You get stuck at a focal point, call it a local maximum, where you constantly feel comfortable, and you don’t have to worry about anything. But you don’t know if you have left a legacy that your children or other people could look up to and be like, “Yeah, this guy left this.”</p><p>And for me, that question really stumps me. And I bet it stumps a lot of people too.</p><h3>The first branch</h3><p>Right now, that big dilemma has branched out into little trees. And my first branch is whether I want to fully go into the financial industry and work a corporate job, or drop that idea and work on a different project where I am a conductor (shout out to Kay), build something that interests me fully, and take a huge risk. Hopefully it plays out...</p><p>Being the conductor means you don’t know how all the instruments are played, but you still understand how to guide all of them.</p><p>This ties in with my learning thing. I’ve been wanting to switch over to computer science (CS) for a while. And I don’t know if I’m willing to drop the math major that I’m doing right now, or the business major. Because going to Carolina, I feel like if you’re not doing the business major, you are not fully using the college to its full benefit.</p><p>But even so, I’m still learning how to code, software, stuff like that. And I’m very behind my peers that have actually been studying this. And I feel like in the world, and how it’s shifting, that’s the biggest skill that you can have: learning how to optimize AI. Not just one-tapping AI, but learning how to use it, how to code with it, and how to actually understand what goes on behind it.</p><h3>Learning before or learning as you go</h3><p>But that points out: is it worth my time learning all these basics before, or learning as I go?</p><p>Because learning before kind of ties back to one end of the spectrum. You’re building a path, and you have to organize, and you have to go through that path fully organized. You can’t take different turns. It’s a straight highway, and you’re driving down at 60 miles per hour. You’re not taking the exit. It’s just a straight path, and you’re learning what you wanted to learn, or what you thought you wanted to learn.</p><p>But there’s also a risk in learning as you go. It’s like you’re the conductor of a train, and instead of taking that one railroad, you pull the lever and take a different turn. You might not know where you’ll end up, but you’ll learn as you go, and you’ll create your own path.</p><p>So realistically, it’s just whether you’re taking that risk or following a path. And that’s where I’m stuck right now.</p></article></dialog>
+<dialog id="all-blog" aria-label="All posts"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All posts</h2><ol class="all"><li><button class="name" data-go="blog:0">Take the risk or follow the path?</button><p>AI is making it easier than ever to build something of your own. I&#x27;m stuck between taking that risk and following the path I was told to follow.</p><button class="link" data-open="post-take-the-risk-or-follow-the-path">Read post</button></li></ol></dialog>
+<dialog class="post" id="post-take-the-risk-or-follow-the-path" aria-label="Take the risk or follow the path?"><div class="dtop"><button class="btn" data-close="1">Close</button></div><article class="note"><h2>Take the risk or follow the path?</h2><p class="when">December 27, 2026</p><p>Simply put, we’re in the middle of a generational shift. The way we use technology is changing every week, if not every day, with tools coming out that can make your daily workflows better, or even just replace them.</p><p>And as a teenager, the status quo we’ve been told to follow, like go to college, find a 9-5 job, work till you retire, and hope you saved enough to survive till death, just doesn’t feel relevant anymore. It’s gotten harder to get into a good college or find a nice job, but it’s also never been easier to do something of your own. The barrier to entry has dropped a lot.</p><h3>Two types of people</h3><p>There are two types of people in this world: the ones who learn everything before even trying to build something with it, and then there are the people who learn as they go. I figured that out while talking to a friend.</p><p>Today my argument was that coding and building apps is useless without knowing how it works, and that’s why AI has made humanity a lot lazier and incompetent in a sense. One-tapping AI wouldn’t help you know or help you learn.</p><p>His argument was that if you wait till you’ve learned everything to build something, you lose most of it while you’re actually building, or you miss that time opportunity. Which I totally understand.</p><p>But I also think AI has made learning as you go a lot easier nowadays, where you can just one-tap a project and learn the back end through that. Or you can ask it while building, like, “Hey, what does this do? Hey, what does that do? Why does this do this?” And learn that way.</p><p>And this learning thing ties into something bigger for me: whether I’m taking that risk or following a path.</p><h3>The dilemma</h3><p>I’ve never known what kind of person I am. Right now, I don’t know what industry or what work I really want to do and what would feel really fulfilling in life.</p><h3>Two ends of the spectrum</h3><p>There’s this: you build something on your own, and hopefully you take that risk and you fulfill your destiny of leaving a legacy, or leaving something that other people can look to and be like, “Yeah, this guy made that. Yeah, this guy left something that other people can follow.”</p><p>You learn the new technologies and learn things that you can actually build with, not just things you have to memorize. I really like this saying: you don’t want to learn the textbook; you want to learn from the person who wrote the textbook. Like, you want to learn how he wrote it, how to use it, and what to actually learn, not just memorize it.</p><p>And the risk doesn’t have to be about technology. It could be living the van life, where you’re living in a small village, you’re surfing every day, you’re fishing for your own food, and money is the least of your problems. Those people are either the happiest or the least happy. They’re not going to college. They’re not doing the 9-5. Instead of learning the new technologies, they just figured out what fully fulfills them and what life actually means to them. Maybe life isn’t all about technology. Maybe it’s being one with nature.</p><p>Or you live comfortably. You don’t take that risk. It’s going to college, working a 9-5, and just living in an office space the entire time. You get stuck at a focal point, call it a local maximum, where you constantly feel comfortable, and you don’t have to worry about anything. But you don’t know if you have left a legacy that your children or other people could look up to and be like, “Yeah, this guy left this.”</p><p>And for me, that question really stumps me. And I bet it stumps a lot of people too.</p><h3>The first branch</h3><p>Right now, that big dilemma has branched out into little trees. And my first branch is whether I want to fully go into the financial industry and work a corporate job, or drop that idea and work on a different project where I am a conductor (shout out to Kay), build something that interests me fully, and take a huge risk. Hopefully it plays out...</p><p>Being the conductor means you don’t know how all the instruments are played, but you still understand how to guide all of them.</p><p>This ties in with my learning thing. I’ve been wanting to switch over to computer science (CS) for a while. And I don’t know if I’m willing to drop the math major that I’m doing right now, or the business major. Because going to Carolina, I feel like if you’re not doing the business major, you are not fully using the college to its full benefit.</p><p>But even so, I’m still learning how to code, software, stuff like that. And I’m very behind my peers that have actually been studying this. And I feel like in the world, and how it’s shifting, that’s the biggest skill that you can have: learning how to optimize AI. Not just one-tapping AI, but learning how to use it, how to code with it, and how to actually understand what goes on behind it.</p><h3>Learning before or learning as you go</h3><p>But that points out: is it worth my time learning all these basics before, or learning as I go?</p><p>Because learning before kind of ties back to one end of the spectrum. You’re building a path, and you have to organize, and you have to go through that path fully organized. You can’t take different turns. It’s a straight highway, and you’re driving down at 60 miles per hour. You’re not taking the exit. It’s just a straight path, and you’re learning what you wanted to learn, or what you thought you wanted to learn.</p><p>But there’s also a risk in learning as you go. It’s like you’re the conductor of a train, and instead of taking that one railroad, you pull the lever and take a different turn. You might not know where you’ll end up, but you’ll learn as you go, and you’ll create your own path.</p><p>So realistically, it’s just whether you’re taking that risk or following a path. And that’s where I’m stuck right now.</p></article></dialog>
 
 <script>
 (()=>{
@@ -287,7 +313,10 @@ const wide=[[.2,0,.55,0],[.48,-.02,.72,-.2],[-.5,-.03,.68,.35],[.5,-.12,.6,0]];
 const small=[[0,0,.72,0],[0,.47,.62,-.15],[0,.47,.56,.35],[0,.28,.62,0]];
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 let P=-1;
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+cv.addEventListener('webglcontextrestored',()=>location.reload());
 function frame(ms){
+  if(document.querySelector('dialog[open]')){requestAnimationFrame(frame);return}
   const t=still?0:ms/1000,max=root.scrollHeight-innerHeight,tops=secs.map(e=>Math.min(e.offsetTop,max));
   let i=0;while(i<2&&scrollY>=tops[i+1])i++;
   let goal=i+sm((scrollY-tops[i])/(tops[i+1]-tops[i]));
@@ -323,20 +352,30 @@ function frame(ms){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   /* drop the solid backing while the cursor is breaking up the head, so the letters show */
   gl.uniform1f(U.boom,still?0:push*sm((1-Math.hypot((mx-ox)*asp,my-oy-.25))/.35));
-  gl.uniform1f(U.mask,1);gl.drawArrays(gl.POINTS,0,N);
-  gl.uniform1f(U.mask,0);gl.drawArrays(gl.POINTS,0,N);
+  if(Math.abs(P-2)>.12){
+    gl.uniform1f(U.mask,1);gl.drawArrays(gl.POINTS,0,N);
+    gl.uniform1f(U.mask,0);gl.drawArrays(gl.POINTS,0,N);
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 })();
 </script>
 <script>
-/* light and dark */
-document.querySelector('.theme').onclick=()=>{
-  const dark=document.documentElement.classList.toggle('dark');
-  document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
-  try{localStorage.setItem('theme',dark?'dark':'light')}catch{}
-};
+/* the light and dark menu */
+(()=>{
+  const btn=document.querySelector('.theme'),menu=document.getElementById('modes'),items=[...menu.children];
+  const show=(on,back)=>{menu.hidden=!on;btn.setAttribute('aria-expanded',on);if(on)(items.find(b=>b.getAttribute('aria-checked')==='true')||items[0]).focus();else if(back)btn.focus()};
+  btn.onclick=()=>show(menu.hidden);
+  items.forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);show(false,true)});
+  menu.addEventListener('keydown',e=>{
+    const i=items.indexOf(document.activeElement),k={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:items.length-1}[e.key];
+    if(k!==undefined){e.preventDefault();items[(k+items.length)%items.length].focus()}
+    if(e.key==='Escape')show(false,true);
+    if(e.key==='Tab')show(false);
+  });
+  document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.themes'))show(false)});
+})();
 /* swipe between projects or posts, and open the full lists */
 (()=>{
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -349,7 +388,7 @@ document.querySelector('.theme').onclick=()=>{
     go[sec.id]=to;
     if(n<2)return;
     const strip=sec.querySelector('.strip');
-    const mark=()=>{const i=at();if(strip)strip.style.transform=`translateX(${-100*track.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)}%)`;count.textContent=`${i+1} of ${n}`;prev.disabled=i===0;next.disabled=i===n-1};
+    const mark=()=>{const i=at();if(strip)strip.style.transform=`translateX(${-100*track.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)}%)`;count.textContent=`${i+1} of ${n}`;sec.querySelectorAll('.shot').forEach((b,j)=>b.inert=j!==i);prev.disabled=i===0;next.disabled=i===n-1};
     track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
     prev.onclick=()=>to(at()-1);next.onclick=()=>to(at()+1);
     /* the rest of the section, figure included, can be swiped too */
@@ -364,9 +403,21 @@ document.querySelector('.theme').onclick=()=>{
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-open],[data-close],[data-go]');if(!b)return;
     if(b.dataset.open==='shot'){const a=b.querySelector('img'),z=document.querySelector('#shot img');z.src=a.src;z.alt=a.alt}
-    if(b.dataset.open)document.getElementById(b.dataset.open).showModal();
+    if(b.dataset.open){const d=document.getElementById(b.dataset.open);d.showModal();d.scrollTop=0;if(d.matches('.post')){history.pushState({post:1},'','#'+d.id)}}
     else{b.closest('dialog').close();if(b.dataset.go){const [id,i]=b.dataset.go.split(':');go[id](+i,true)}}
   });
+  /* each post has its own address, so it can be shared, and Back closes it */
+  const posts=[...document.querySelectorAll('.post')];
+  posts.forEach(d=>d.addEventListener('close',()=>{
+    if(location.hash!=='#'+d.id)return;
+    if(history.state&&history.state.post)history.back();else history.replaceState(null,'','#blog');
+  }));
+  const sync=()=>posts.forEach(d=>{
+    const want=location.hash==='#'+d.id;
+    if(want&&!d.open){document.getElementById('blog').scrollIntoView({behavior:'instant'});d.showModal();d.scrollTop=0}
+    if(!want&&d.open)d.close();
+  });
+  addEventListener('popstate',sync);sync();
 })();
 </script>
 <script>
@@ -378,7 +429,7 @@ document.querySelector('.theme').onclick=()=>{
   const stop=()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(timer)};
   const later=()=>{clearTimeout(timer);timer=setTimeout(settle,140)};
   function glide(to){
-    going=to;const from=scrollY,d=to-from,ms=380+Math.min(320,Math.abs(d))+Math.min(500,Math.abs(d)/6);let t0;
+    going=aimed(to);const from=scrollY,d=to-from,ms=380+Math.min(320,Math.abs(d))+Math.min(500,Math.abs(d)/6);let t0;
     const step=now=>{t0??=now;const k=Math.min(1,(now-t0)/ms);
       scrollTo({top:from+d*(1-Math.pow(1-k,3)),behavior:'instant'});
       last=scrollY;raf=k<1?requestAnimationFrame(step):0};
@@ -406,13 +457,14 @@ document.querySelector('.theme').onclick=()=>{
   addEventListener('touchstart',()=>{held=true;stop()},{passive:true});
   for(const e of ['pointerup','pointercancel','touchend','touchcancel'])addEventListener(e,()=>{held=false;later()},{passive:true});
   /* keep the reader's place when the window changes size or a phone rotates */
-  var going=0;
+  var going=-1;
+  function aimed(to){const max=document.documentElement.scrollHeight-innerHeight;return secs.findIndex(s=>Math.abs(Math.min(s.offsetTop,max)-to)<3)}
   let tops=secs.map(s=>s.offsetTop);
   addEventListener('resize',()=>{
     const now=secs.map(s=>s.offsetTop);
     if(now.every((v,j)=>v===tops[j]))return;
     /* mid-glide: finish at the section it was heading for */
-    const to=raf?tops.findIndex(v=>Math.abs(v-going)<3):-1;
+    const to=raf?going:-1;
     if(to>=0){stop();tops=now;scrollTo({top:now[to],behavior:'instant'});last=scrollY;return}
     let i=0;while(i<tops.length-1&&scrollY>=tops[i+1]-2)i++;
     const f=i<tops.length-1?Math.max(0,scrollY-tops[i])/(tops[i+1]-tops[i]):0;

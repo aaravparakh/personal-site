@@ -6,11 +6,31 @@
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
 <meta name="theme-color" content="#F4F7F5">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Aarav Parakh">
+<meta property="og:description" content="Applied math at UNC Chapel Hill. Markets and software on the side.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310231C'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
 <script>
-/* saved choice first, otherwise follow the visitor's device */
-(()=>{let t;try{t=localStorage.getItem('theme')}catch{}
-if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.classList.add('dark');document.querySelector('meta[name=theme-color]').content='#0B1512'}})();
+/* System by default: match the device, and keep matching if it changes. Light or Dark is remembered once picked. */
+(()=>{
+  const root=document.documentElement,device=matchMedia('(prefers-color-scheme: dark)');
+  const read=()=>{try{const t=localStorage.getItem('theme');return t==='light'||t==='dark'?t:'system'}catch{return 'system'}};
+  let mode=read();
+  const paint=()=>{
+    const dark=mode==='system'?device.matches:mode==='dark';
+    root.classList.toggle('dark',dark);
+    document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
+    document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-checked',b.dataset.mode===mode));
+  };
+  window.setMode=m=>{mode=m;try{m==='system'?localStorage.removeItem('theme'):localStorage.setItem('theme',m)}catch{}paint()};
+  device.addEventListener('change',paint);
+  /* keep other open tabs in step */
+  addEventListener('storage',e=>{if(e.key==='theme'||e.key===null){mode=read();paint()}});
+  document.addEventListener('DOMContentLoaded',paint);
+  paint();
+})();
 </script>
 <style>
 :root{color-scheme:light;--paper:#F4F7F5;--ink:#10231C;--grey:#55655E;--line:#D3DDD8;--accent:#B04E26;--on:#FFFFFF;--pine:#1F5C48;--g:clamp(20px,2.4vw,40px)}
@@ -29,10 +49,15 @@ nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);font-size:16px}
 header a{padding:10px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 
-.theme{width:44px;height:44px;margin:0 -12px 0 -8px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
+.themes{position:relative;margin:0 -12px 0 -8px}
+.theme{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:inherit;cursor:pointer}
 .theme svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .theme:hover{color:var(--accent)}
 .theme .moon,.dark .theme .sun{display:none}.dark .theme .moon{display:block}
+#modes{position:absolute;right:0;top:48px;width:148px;padding:6px 0;background:var(--paper);border:1px solid var(--ink)}
+#modes button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 16px;font:inherit;text-align:left;color:inherit;background:none;border:0;cursor:pointer}
+#modes button:hover,#modes button:focus-visible{background:var(--line);outline:0}
+#modes [aria-checked=true]{font-weight:700}#modes [aria-checked=true]::after{content:"";width:9px;height:9px;background:var(--accent)}
 section{position:relative;min-height:100vh;min-height:100svh;padding:calc(60px + var(--g)) var(--g) var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-content:end}
 section+section{border-top:1px solid var(--line)}
 section>*{position:relative;z-index:2}
@@ -109,12 +134,13 @@ html:has(dialog[open]){overflow:hidden}
   .slide dl{margin-top:20px}.all li{grid-template-columns:1fr}
 }
 @media(max-width:760px) and (max-height:739px){.text{padding-top:20svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}.shots{width:min(100%,calc(25svh*1.594))}#projects .text{padding-top:16px}#contact .text{padding-top:34svh}#contact .btns{margin-top:20px;gap:8px}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(min-width:761px) and (max-height:700px){h2,.big{font-size:clamp(40px,10.5vh,6.4vw)}.lede{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
-<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#contact">Contact</a><button class="theme" aria-label="Switch between light and dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M4.900 19.100 6 18M18 6l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg></button></nav></header>
+<header><a class="mark" href="#top" aria-label="Aarav Parakh, back to top">AP</a><nav><a href="#blog">Blog</a><a href="#projects">Projects</a><a href="#contact">Contact</a><div class="themes"><button class="theme" aria-label="Light or dark" aria-haspopup="menu" aria-expanded="false" aria-controls="modes"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v1.500M12 20.500V22M2 12h1.500M20.500 12H22M4.900 4.900l1.100 1.100M18 18l1.100 1.100M4.900 19.100 6 18M18 6l1.100-1.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" d="M21 14.500A9 9 0 0 1 9.500 3a9 9 0 1 0 11.500 11.500z"/></svg></button><div id="modes" role="menu" aria-label="Light or dark" hidden><button role="menuitemradio" tabindex="-1" data-mode="system" aria-checked="true">System</button><button role="menuitemradio" tabindex="-1" data-mode="light" aria-checked="false">Light</button><button role="menuitemradio" tabindex="-1" data-mode="dark" aria-checked="false">Dark</button></div></div></nav></header>
 
 <main>
 <section class="hero" id="top">
@@ -270,7 +296,10 @@ const wide=[[.2,0,.55,0],[.48,-.02,.72,-.2],[-.5,-.03,.68,.35],[.5,-.12,.6,0]];
 const small=[[0,0,.72,0],[0,.47,.62,-.15],[0,.47,.56,.35],[0,.28,.62,0]];
 const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 let P=-1;
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+cv.addEventListener('webglcontextrestored',()=>location.reload());
 function frame(ms){
+  if(document.querySelector('dialog[open]')){requestAnimationFrame(frame);return}
   const t=still?0:ms/1000,max=root.scrollHeight-innerHeight,tops=secs.map(e=>Math.min(e.offsetTop,max));
   let i=0;while(i<2&&scrollY>=tops[i+1])i++;
   let goal=i+sm((scrollY-tops[i])/(tops[i+1]-tops[i]));
@@ -306,20 +335,30 @@ function frame(ms){
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   /* drop the solid backing while the cursor is breaking up the head, so the letters show */
   gl.uniform1f(U.boom,still?0:push*sm((1-Math.hypot((mx-ox)*asp,my-oy-.25))/.35));
-  gl.uniform1f(U.mask,1);gl.drawArrays(gl.POINTS,0,N);
-  gl.uniform1f(U.mask,0);gl.drawArrays(gl.POINTS,0,N);
+  if(Math.abs(P-2)>.12){
+    gl.uniform1f(U.mask,1);gl.drawArrays(gl.POINTS,0,N);
+    gl.uniform1f(U.mask,0);gl.drawArrays(gl.POINTS,0,N);
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 })();
 </script>
 <script>
-/* light and dark */
-document.querySelector('.theme').onclick=()=>{
-  const dark=document.documentElement.classList.toggle('dark');
-  document.querySelector('meta[name=theme-color]').content=dark?'#0B1512':'#F4F7F5';
-  try{localStorage.setItem('theme',dark?'dark':'light')}catch{}
-};
+/* the light and dark menu */
+(()=>{
+  const btn=document.querySelector('.theme'),menu=document.getElementById('modes'),items=[...menu.children];
+  const show=(on,back)=>{menu.hidden=!on;btn.setAttribute('aria-expanded',on);if(on)(items.find(b=>b.getAttribute('aria-checked')==='true')||items[0]).focus();else if(back)btn.focus()};
+  btn.onclick=()=>show(menu.hidden);
+  items.forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);show(false,true)});
+  menu.addEventListener('keydown',e=>{
+    const i=items.indexOf(document.activeElement),k={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:items.length-1}[e.key];
+    if(k!==undefined){e.preventDefault();items[(k+items.length)%items.length].focus()}
+    if(e.key==='Escape')show(false,true);
+    if(e.key==='Tab')show(false);
+  });
+  document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('.themes'))show(false)});
+})();
 /* swipe between projects or posts, and open the full lists */
 (()=>{
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -332,7 +371,7 @@ document.querySelector('.theme').onclick=()=>{
     go[sec.id]=to;
     if(n<2)return;
     const strip=sec.querySelector('.strip');
-    const mark=()=>{const i=at();if(strip)strip.style.transform=`translateX(${-100*track.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)}%)`;count.textContent=`${i+1} of ${n}`;prev.disabled=i===0;next.disabled=i===n-1};
+    const mark=()=>{const i=at();if(strip)strip.style.transform=`translateX(${-100*track.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)}%)`;count.textContent=`${i+1} of ${n}`;sec.querySelectorAll('.shot').forEach((b,j)=>b.inert=j!==i);prev.disabled=i===0;next.disabled=i===n-1};
     track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
     prev.onclick=()=>to(at()-1);next.onclick=()=>to(at()+1);
     /* the rest of the section, figure included, can be swiped too */
@@ -347,9 +386,21 @@ document.querySelector('.theme').onclick=()=>{
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-open],[data-close],[data-go]');if(!b)return;
     if(b.dataset.open==='shot'){const a=b.querySelector('img'),z=document.querySelector('#shot img');z.src=a.src;z.alt=a.alt}
-    if(b.dataset.open)document.getElementById(b.dataset.open).showModal();
+    if(b.dataset.open){const d=document.getElementById(b.dataset.open);d.showModal();d.scrollTop=0;if(d.matches('.post')){history.pushState({post:1},'','#'+d.id)}}
     else{b.closest('dialog').close();if(b.dataset.go){const [id,i]=b.dataset.go.split(':');go[id](+i,true)}}
   });
+  /* each post has its own address, so it can be shared, and Back closes it */
+  const posts=[...document.querySelectorAll('.post')];
+  posts.forEach(d=>d.addEventListener('close',()=>{
+    if(location.hash!=='#'+d.id)return;
+    if(history.state&&history.state.post)history.back();else history.replaceState(null,'','#blog');
+  }));
+  const sync=()=>posts.forEach(d=>{
+    const want=location.hash==='#'+d.id;
+    if(want&&!d.open){document.getElementById('blog').scrollIntoView({behavior:'instant'});d.showModal();d.scrollTop=0}
+    if(!want&&d.open)d.close();
+  });
+  addEventListener('popstate',sync);sync();
 })();
 </script>
 <script>

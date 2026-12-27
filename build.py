@@ -3,7 +3,7 @@ Projects and blog posts come from content.json.
 Run: python3 build.py             writes index.html
      python3 build.py --preview   writes preview.html, with sample items to try the swipe
 (needs ../site-original next to this folder)"""
-import base64, json, pathlib, re, sys
+import base64, hashlib, json, pathlib, re, sys
 from html import escape as e
 here = pathlib.Path(__file__).resolve().parent
 orig = here.parent / 'site-original' / 'aarav-personal-site'
@@ -19,12 +19,18 @@ content = json.loads((here / 'content.json').read_text())
 for x in content['blog']:  # long posts live in their own file; a line starting with ## is a heading
     if x.get('body_file'): x['body'] = (here / x['body_file']).read_text()
 preview = '--preview' in sys.argv
+for x in content['blog'] + content['projects']:  # only ordinary web links are allowed
+    for k in ('link', 'github'):
+        assert not x.get(k) or x[k].startswith('https://'), f'{x["title"]}: {k} must start with https://'
 if preview:
     for k in ('two', 'three'):
         content['projects'].append({**{k2: content['projects'][0][k2] for k2 in ('image', 'image_text')}, **{'title': f'Sample {k}', 'summary': 'Sample text, only here to try the swipe.', 'built_with': 'Sample', 'github': 'https://github.com/aaravparakh'}})
         content['blog'].append({'title': f'Sample post {k}', 'date': 'Sample date', 'summary': 'Sample text, only here to try the swipe.', 'body': 'First sample paragraph.\n\nSecond sample paragraph.'})
 NAMES = {'projects': 'projects', 'blog': 'posts'}
 ARROW = '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg>'
+
+def slug(x):
+    return 'post-' + re.sub(r'[^a-z0-9]+', '-', x['title'].lower()).strip('-')
 
 def act(kind, i, x, cls):
     """The one link or button that belongs to an item."""
@@ -34,7 +40,7 @@ def act(kind, i, x, cls):
     if kind == 'blog' and x.get('link'):
         return f'<a class="{cls}" href="{e(x["link"])}" target="_blank" rel="noopener">Read post{" " + ARROW if solid else ""}</a>'
     if kind == 'blog' and x.get('body'):
-        return f'<button class="{cls}" data-open="post-{i}">Read post</button>'
+        return f'<button class="{cls}" data-open="{slug(x)}">Read post</button>'
     return ''
 
 def section(kind, empty):
@@ -75,7 +81,7 @@ def dialogs():
     for i, x in enumerate(content['blog']):
         if x.get('body') and not x.get('link'):
             body = ''.join(f'<h3>{e(p.strip()[3:])}</h3>' if p.strip().startswith('## ') else f'<p>{e(p.strip())}</p>' for p in x['body'].split('\n\n') if p.strip())
-            out.append(f'<dialog id="post-{i}" aria-label="{e(x["title"])}">{top}<article class="note"><h2>{e(x["title"])}</h2>' + (f'<p class="when">{e(x["date"])}</p>' if x.get('date') else '') + f'{body}</article></dialog>')
+            out.append(f'<dialog class="post" id="{slug(x)}" aria-label="{e(x["title"])}">{top}<article class="note"><h2>{e(x["title"])}</h2>' + (f'<p class="when">{e(x["date"])}</p>' if x.get('date') else '') + f'{body}</article></dialog>')
     return '\n'.join(out)
 
 html = html.replace('__PROJECTS__', section('projects', 'The first project is coming soon.'))
@@ -94,15 +100,16 @@ assert glide.count(ms) == 1 and glide.endswith('})();')
 glide = glide.replace(ms, 'ms=380+Math.min(320,Math.abs(d))+Math.min(500,Math.abs(d)/6);')
 start = 'const from=scrollY,d=to-from,'
 assert glide.count(start) == 1
-glide = glide.replace(start, 'going=to;' + start)
+glide = glide.replace(start, 'going=aimed(to);' + start)
 glide = glide[:-5] + """  /* keep the reader's place when the window changes size or a phone rotates */
-  var going=0;
+  var going=-1;
+  function aimed(to){const max=document.documentElement.scrollHeight-innerHeight;return secs.findIndex(s=>Math.abs(Math.min(s.offsetTop,max)-to)<3)}
   let tops=secs.map(s=>s.offsetTop);
   addEventListener('resize',()=>{
     const now=secs.map(s=>s.offsetTop);
     if(now.every((v,j)=>v===tops[j]))return;
     /* mid-glide: finish at the section it was heading for */
-    const to=raf?tops.findIndex(v=>Math.abs(v-going)<3):-1;
+    const to=raf?going:-1;
     if(to>=0){stop();tops=now;scrollTo({top:now[to],behavior:'instant'});last=scrollY;return}
     let i=0;while(i<tops.length-1&&scrollY>=tops[i+1]-2)i++;
     const f=i<tops.length-1?Math.max(0,scrollY-tops[i])/(tops[i+1]-tops[i]):0;
@@ -117,6 +124,10 @@ glide = glide[:-5] + """  /* keep the reader's place when the window changes siz
   });
 })();"""
 html = html.replace('__GLIDE__', glide)
+# the browser may only run the scripts and styles in this file, and may load nothing from anywhere else
+def hashes(tag):
+    return ' '.join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(rf'<{tag}>(.*?)</{tag}>', html, re.S))
+html = html.replace('__CSP__', f"default-src 'none'; script-src {hashes('script')}; style-src {hashes('style')}; img-src data:; base-uri 'none'; form-action 'none'")
 assert '\u2014' not in html
 (here / ('preview.html' if preview else 'index.html')).write_text(html)
 print(n, 'dots in original,', keep, 'kept,', len(html), 'bytes')
