@@ -1,0 +1,101 @@
+"""Builds index.html from src.html, the original portrait dots and the scroll script.
+Projects and notes come from content.json.
+Run: python3 build.py             writes index.html
+     python3 build.py --preview   writes preview.html, with sample items to try the swipe
+(needs ../site-original next to this folder)"""
+import base64, json, pathlib, re, sys
+from html import escape as e
+here = pathlib.Path(__file__).resolve().parent
+orig = here.parent / 'site-original' / 'aarav-personal-site'
+page = (orig / 'index.html').read_text()
+raw = base64.b64decode(re.search(r"atob\('([^']+)'\)", page).group(1))
+n = len(raw) // 10
+keep = 109327  # the front-face dots; the rest were only drawn for turned heads
+blob = raw[:keep*6] + raw[n*6:n*6+keep*3] + raw[n*9:n*9+keep]
+html = (here / 'src.html').read_text()
+
+content = json.loads((here / 'content.json').read_text())
+preview = '--preview' in sys.argv
+if preview:
+    for k in ('two', 'three'):
+        content['projects'].append({'title': f'Sample {k}', 'summary': 'Sample text, only here to try the swipe.', 'built_with': 'Sample', 'github': 'https://github.com/aaravparakh'})
+        content['notes'].append({'title': f'Sample note {k}', 'date': 'Sample date', 'summary': 'Sample text, only here to try the swipe.', 'body': 'First sample paragraph.\n\nSecond sample paragraph.'})
+ARROW = '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg>'
+
+def act(kind, i, x, cls):
+    """The one link or button that belongs to an item."""
+    solid = cls.startswith('btn')
+    if kind == 'projects' and x.get('github'):
+        return f'<a class="{cls}" href="{e(x["github"])}" target="_blank" rel="noopener">{e(x.get("button", "Try it live."))}{" " + ARROW if solid else ""}</a>'
+    if kind == 'notes' and x.get('link'):
+        return f'<a class="{cls}" href="{e(x["link"])}" target="_blank" rel="noopener">Read note{" " + ARROW if solid else ""}</a>'
+    if kind == 'notes' and x.get('body'):
+        return f'<button class="{cls}" data-open="note-{i}">Read note</button>'
+    return ''
+
+def section(kind, empty):
+    items = content[kind]
+    if not items:
+        return f'    <p class="lede">{e(empty)}</p>'
+    out = [f'    <div class="track" tabindex="0" role="group" aria-label="{kind.title()}">']
+    for i, x in enumerate(items):
+        a = act(kind, i, x, 'btn solid')
+        out.append(f'      <article class="slide" data-shape="{e(x.get("shape", ""))}"><h3 class="big">{e(x["title"])}</h3><p class="lede">{e(x["summary"])}</p>'
+            + (f'<div class="btns">{a}</div>' if a else '')
+            + (f'<dl><div><dt>Built with</dt><dd>{e(x["built_with"])}</dd></div></dl>' if x.get('built_with') else '')
+            + (f'<p class="when">{e(x["date"])}</p>' if x.get('date') else '') + '</article>')
+    out.append('    </div>\n    <div class="bar">')
+    if len(items) > 1:
+        for name, d in (('Previous', 'M15 6H2M7 1 2 6l5 5'), ('Next', 'M1 6h13M9 1l5 5-5 5')):
+            out.append(f'      <button class="step" aria-label="{name}"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="{d}"/></svg></button>')
+        out.append('      <span class="count" aria-live="polite"></span>')
+    out.append(f'      <button class="link" data-open="all-{kind}">All {kind}</button>\n    </div>')
+    return '\n'.join(out)
+
+def dialogs():
+    top = '<div class="dtop"><button class="btn" data-close="1">Close</button></div>'
+    out = []
+    for kind in ('projects', 'notes'):
+        if not content[kind]: continue
+        rows = ''.join(f'<li><button class="name" data-go="{kind}:{i}">{e(x["title"])}</button><p>{e(x["summary"])}</p>{act(kind, i, x, "link")}</li>' for i, x in enumerate(content[kind]))
+        out.append(f'<dialog id="all-{kind}" aria-label="All {kind}">{top}<h2>All {kind}</h2><ol class="all">{rows}</ol></dialog>')
+    for i, x in enumerate(content['notes']):
+        if x.get('body') and not x.get('link'):
+            body = ''.join(f'<p>{e(p.strip())}</p>' for p in x['body'].split('\n\n') if p.strip())
+            out.append(f'<dialog id="note-{i}" aria-label="{e(x["title"])}">{top}<article class="note"><h2>{e(x["title"])}</h2>{body}</article></dialog>')
+    return '\n'.join(out)
+
+html = html.replace('__PROJECTS__', section('projects', 'The first project is coming soon.'))
+html = html.replace('__NOTES__', section('notes', "Short notes on what I'm reading, building or changing my mind about. The first one is coming soon."))
+html = html.replace('__DIALOGS__', dialogs())
+html = html.replace('__BLOB__', base64.b64encode(blob).decode())
+glide = re.findall(r'<script>\n(/\* soft settle.*?)</script>', page, re.S)[0].strip()
+# do not pull back up inside a section that is taller than the window
+hook = 'ahead=Math.sign(d)===dir;'
+assert glide.count(hook) == 1
+glide = glide.replace(hook, hook + '\n      if(d<0&&s.offsetHeight>h+4)continue;')
+# in-page links use the same glide, so nothing competes with the settle
+ms = 'ms=380+Math.min(320,Math.abs(d));'
+assert glide.count(ms) == 1 and glide.endswith('})();')
+glide = glide.replace(ms, 'ms=380+Math.min(320,Math.abs(d))+Math.min(500,Math.abs(d)/6);')
+glide = glide[:-5] + """  /* keep the reader's place when the window changes size or a phone rotates */
+  let tops=secs.map(s=>s.offsetTop);
+  addEventListener('resize',()=>{
+    const now=secs.map(s=>s.offsetTop);
+    if(now.every((v,j)=>v===tops[j]))return;
+    let i=0;while(i<tops.length-1&&scrollY>=tops[i+1]-2)i++;
+    const f=i<tops.length-1?Math.max(0,scrollY-tops[i])/(tops[i+1]-tops[i]):0;
+    stop();tops=now;
+    scrollTo({top:now[i]+(i<now.length-1?f*(now[i+1]-now[i]):0),behavior:'instant'});last=scrollY;
+  });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+    e.preventDefault();stop();history.pushState(null,'',a.hash);
+    glide(Math.min(document.querySelector(a.hash).offsetTop,document.documentElement.scrollHeight-innerHeight));
+  });
+})();"""
+html = html.replace('__GLIDE__', glide)
+assert '\u2014' not in html
+(here / ('preview.html' if preview else 'index.html')).write_text(html)
+print(n, 'dots in original,', keep, 'kept,', len(html), 'bytes')

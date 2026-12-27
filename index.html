@@ -6,15 +6,15 @@
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
 <meta name="theme-color" content="#F7F7F8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002FA7'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B365D'/%3E%3Ctext x='3' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='18' letter-spacing='-1' fill='%23fff'%3EAP%3C/text%3E%3C/svg%3E">
 <style>
-:root{--paper:#F7F7F8;--ink:#0a0a0a;--grey:#5c5c60;--line:#d4d4d8;--blue:#002FA7;--g:clamp(20px,2.4vw,40px)}
+:root{--paper:#F7F7F8;--ink:#0a0a0a;--grey:#5c5c60;--line:#d4d4d8;--accent:#1B365D;--g:clamp(20px,2.4vw,40px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 18px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--blue);color:#fff}
+::selection{background:var(--accent);color:#fff}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 var(--g);background:var(--paper);border-bottom:1px solid var(--line)}
@@ -35,11 +35,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.05em;line-height:.95}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--ink);background:var(--paper);font-weight:700;font-size:16px;letter-spacing:-.01em;transition:background .15s,color .15s,border-color .15s}
 .btn svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2}
-.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 
 h2,.big{font-size:clamp(44px,6.4vw,112px)}
-.big{color:var(--blue)}
+.big{color:var(--accent)}
 .text{align-self:end}
 .right{grid-column:7/13}
 .left{grid-column:1/7}
@@ -60,7 +60,7 @@ dt{color:var(--grey)}
 .step:disabled{opacity:.25;cursor:default}
 .count{margin-left:6px;font-variant-numeric:tabular-nums}
 .link{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.link:hover{color:var(--blue)}
+.link:hover{color:var(--accent)}
 .bar .step~.link{margin-left:auto}
 button.btn{color:inherit;cursor:pointer;font-family:inherit}button.btn.solid,button.btn:hover{color:#fff}
 
@@ -69,7 +69,7 @@ dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;background
 .dtop{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--paper);padding:10px 0;margin-bottom:3vh}
 .all{list-style:none;margin-top:clamp(28px,6vh,60px);border-bottom:1px solid var(--line)}
 .all li{display:grid;grid-template-columns:5fr 5fr 2fr;gap:12px var(--g);align-items:start;padding:24px 0;border-top:1px solid var(--line)}
-.all button.name{font:inherit;font-size:clamp(28px,3.2vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1;text-align:left;color:var(--blue);background:none;border:0;cursor:pointer}
+.all button.name{font:inherit;font-size:clamp(28px,3.2vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1;text-align:left;color:var(--accent);background:none;border:0;cursor:pointer}
 .all .name:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .all p{max-width:46ch}.all .link{padding:0;justify-self:start}
 .note{max-width:62ch;font-size:20px;line-height:1.5}.note h2{margin-bottom:32px}.note p+p{margin-top:1.1em}
@@ -81,13 +81,13 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
   .hero h1{white-space:normal;font-size:18.2vw;line-height:.86;top:calc(60px + 20px)}
   .left,.right{grid-column:1/-1}
-  .text{padding-top:35svh}#contact .text{padding-top:44svh}
+  .text{padding-top:30svh}#contact .text{padding-top:44svh}
   .big{font-size:clamp(38px,12vw,60px)}h2{font-size:clamp(38px,12vw,60px)}
   .lede{margin-top:18px}dl{margin-top:24px}
   nav{font-size:15px}
   .slide dl{margin-top:20px}.all li{grid-template-columns:1fr}
 }
-@media(max-width:760px) and (max-height:739px){.text{padding-top:27svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(max-width:760px) and (max-height:739px){.text{padding-top:20svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -111,9 +111,13 @@ html:has(dialog[open]){overflow:hidden}
   <div class="text right">
     <h2>Projects</h2>
     <div class="track" tabindex="0" role="group" aria-label="Projects">
-      <article class="slide"><h3 class="big">Command-K</h3><p class="lede">An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><div class="btns"><a class="btn solid" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live. <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a></div><dl><div><dt>Built with</dt><dd>Swift, SwiftUI, Gemini API</dd></div></dl></article>
+      <article class="slide" data-shape="command"><h3 class="big">Command-K</h3><p class="lede">An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><div class="btns"><a class="btn solid" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live. <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a></div><dl><div><dt>Built with</dt><dd>Swift, SwiftUI, Gemini API</dd></div></dl></article>
+      <article class="slide" data-shape="chart"><h3 class="big">Gate200</h3><p class="lede">Backtests holding Bitcoin and Ethereum only above their 200-day average. The worst drop fell from 76% to 49%. Research only, with fake money.</p><div class="btns"><a class="btn solid" href="https://github.com/aaravparakh/gate200-research" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg></a></div><dl><div><dt>Built with</dt><dd>Python</dd></div></dl></article>
     </div>
     <div class="bar">
+      <button class="step" aria-label="Previous"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M15 6H2M7 1 2 6l5 5"/></svg></button>
+      <button class="step" aria-label="Next"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5"/></svg></button>
+      <span class="count" aria-live="polite"></span>
       <button class="link" data-open="all-projects">All projects</button>
     </div>
   </div>
@@ -137,7 +141,7 @@ html:has(dialog[open]){overflow:hidden}
 </section>
 </main>
 
-<dialog id="all-projects" aria-label="All projects"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All projects</h2><ol class="all"><li><button class="name" data-go="projects:0">Command-K</button><p>An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><a class="link" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live.</a></li></ol></dialog>
+<dialog id="all-projects" aria-label="All projects"><div class="dtop"><button class="btn" data-close="1">Close</button></div><h2>All projects</h2><ol class="all"><li><button class="name" data-go="projects:0">Command-K</button><p>An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.</p><a class="link" href="https://github.com/aaravparakh/CommandK" target="_blank" rel="noopener">Try it live.</a></li><li><button class="name" data-go="projects:1">Gate200</button><p>Backtests holding Bitcoin and Ethereum only above their 200-day average. The worst drop fell from 76% to 49%. Research only, with fake money.</p><a class="link" href="https://github.com/aaravparakh/gate200-research" target="_blank" rel="noopener">View on GitHub</a></li></ol></dialog>
 
 <script>
 (()=>{
@@ -176,23 +180,38 @@ const command=()=>{
   return [x+TUBE*nx,y+TUBE*ny,TUBE*z,nx,ny,z,.12+.6*lit(nx,ny,z)];
 };
 
-/* open book: two bowed pages with lines of text, over a block of page edges */
-const bow=x=>.3*Math.sin(Math.PI*Math.pow(x,.55))*(1-.25*x);
-const book=()=>{
-  const side=R()<.5?-1:1,x=R(),H=.68;let v;
-  if(R()<.8){
-    const y=(R()*2-1)*H,d=(bow(Math.min(1,x+.01))-bow(Math.max(0,x-.01)))/.02,l=Math.hypot(d,1);
-    const row=(H-y)/.105,r=Math.floor(row),end=r===11||r===5?.55:.87;
-    const text=r>0&&r<12&&row%1<.42&&x>.13&&x<end;
-    v=[side*x,y,bow(x),-side*d/l,0,1/l,text?.1:.5+.24*(1/l)-.35*Math.exp(-x*14)];
-  }else{
-    const depth=R();
-    if(R()<.7)v=[side*x,-H,bow(x)-depth*.16,0,-1,.15,depth*8%1<.4?.16:.46];
-    else v=[side,(R()*2-1)*H,bow(1)-depth*.16,side,0,.2,depth*8%1<.4?.16:.46];
-  }
-  return tilt(v,-.72,.1);
+/* fountain pen: a turned profile (position along the pen, radius, tone) with a slit nib */
+const PEN=[[-1,.006,.5],[-.93,.03,.5],[-.7,.115,.5],[-.69,.12,.02],[-.42,.15,.02],[-.415,.168,.8],[-.375,.168,.8],[-.37,.16,.1],[.1,.185,.1],[.105,.195,.8],[.155,.195,.8],[.16,.187,.1],[.88,.16,.1],[.96,.12,.1],[1,.01,.1]];
+const pen=()=>{
+  let t,j,q,rad;
+  do{t=R()*2-1;j=0;while(j<PEN.length-2&&t>PEN[j+1][0])j++;
+    q=(t-PEN[j][0])/(PEN[j+1][0]-PEN[j][0]);rad=PEN[j][1]+q*(PEN[j+1][1]-PEN[j][1])}while(R()*.2>rad+.02);
+  const w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w),slope=(PEN[j+1][1]-PEN[j][1])/(PEN[j+1][0]-PEN[j][0]),l=Math.hypot(1,Math.min(1.5,Math.abs(slope)));
+  let x=rad*c,d=rad*z,nx=c/l,ny=-Math.sign(slope)*Math.min(1.5,Math.abs(slope))/l,nz=z/l,base=PEN[j][2],ink=false;
+  if(R()<.07){ /* clip on the cap */
+    t=.26+R()*.56;x=(R()*2-1)*.022;d=.225;nx=0;ny=0;nz=1;base=.8;
+  }else if(t<-.7&&z>0)ink=(Math.abs(x)<.007&&t<-.78)||Math.hypot(x,t+.78)<.022;
+  const v=tilt([x*.8,t*1.15,d*.8,nx,ny,nz],-.25,-.72);
+  v.push(ink?0:Math.min(1,base+(base>.4?.32:.62)*Math.pow(lit(v[3],v[4],v[5]),2)-(base>.4?.12:0)));
+  return v;
 };
-
+/* Gate200: Bitcoin price (bars, log scale) and its 200-day average (line), 2020-07-05 to 2026-12-21,
+   from the repo's Kraken data. Dark bars: price above the average, so the rule holds. Pale: cash. */
+const PRICE=[.03,.094,.432,.693,.547,.661,.671,.609,.48,.329,.255,.405,.444,.472,.563,.619,.768,.782,.785,.961,.874,1,.984,.914,.786,.746,.872,.642];
+const MEAN=[0,.04,.166,.449,.619,.643,.649,.667,.609,.498,.363,.324,.374,.445,.465,.534,.674,.751,.765,.831,.889,.927,.962,.962,.898,.832,.808,.796];
+const chart=()=>{
+  const n=PRICE.length,gap=1.9/n,bx=i=>-.95+gap*(i+.5),hy=v=>-.62+1.3*v,half=gap*.36,deep=.06;
+  if(R()<.16){
+    const u=R()*(n-1),i=Math.min(n-2,u|0),q=u-i,w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w);
+    return tilt([bx(u),hy(MEAN[i]+(MEAN[i+1]-MEAN[i])*q)+.02*c,.15+.02*z,0,c,z,.6+.25*Math.max(0,c)],.12,0);
+  }
+  let i,top;do{i=R()*n|0;top=hy(PRICE[i])}while(R()*1.5>top+.82);
+  const base=-.8,hold=PRICE[i]>MEAN[i],w=R();let v;
+  if(w<.62)v=[bx(i)+(R()*2-1)*half,base+R()*(top-base),deep,0,0,1,hold?.2:.74];
+  else if(w<.72)v=[bx(i)+(R()*2-1)*half,top,(R()*2-1)*deep,0,1,.2,hold?.5:.95];
+  else{const e=R()<.5?-1:1;v=[bx(i)+e*half,base+R()*(top-base),(R()*2-1)*deep,e,0,.2,hold?.08:.55]}
+  return tilt(v,.12,0);
+};
 const make=f=>{const o=new Float32Array(N*7);for(let i=0;i<N;i++)o.set(f(),i*7);return o};
 
 const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
@@ -221,7 +240,7 @@ void main(){
   gl_Position=vec4(xy,clamp(-v.z*.35,-.99,.99)+(mask>.5?.03:0.),1.);
   gl_PointSize=px*per*(mix(1.6,1.95,body)+.12*fract(sd*7.))*(1.+f)*(1.+mask*.9);
   float k=clamp(tone+.12*rim,0.,1.);
-  vec3 lo=vec3(.07,.12,.27),mid=mix(vec3(.36,.55,.93),vec3(.20,.45,1.),body),hi=vec3(.95,.97,1.);
+  vec3 lo=vec3(.05,.08,.14),mid=mix(vec3(.40,.50,.63),vec3(.20,.31,.47),body),hi=vec3(.96,.97,.98);
   col=k<.5?mix(lo,mid,k*2.):mix(mid,hi,k*2.-1.);
   float foot=mix(1.,smoothstep(-1.82,-1.25,p.y),isface);
   al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
@@ -235,13 +254,15 @@ gl.linkProgram(pr);gl.useProgram(pr);
 const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
 const at={};['pa','na','ta','pb','nb','tb','sd'].forEach(n=>{at[n]=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(at[n])});
 buf(seed);gl.vertexAttribPointer(at.sd,1,gl.FLOAT,false,0,0);
-const faceBuf=buf(face),forms=[faceBuf,buf(make(command)),buf(make(book)),faceBuf];
+const faceBuf=buf(face),shapes={command:buf(make(command)),chart:buf(make(chart))},forms=[faceBuf,shapes.command,buf(make(pen)),faceBuf];
+const track=document.querySelector('#projects .track'),per=[...track.children].map(e=>shapes[e.dataset.shape]||shapes.command);
+let S=0;
 const aim=(b,x)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(at['p'+x],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(at['n'+x],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(at['t'+x],1,gl.FLOAT,false,28,24)};
 const U={};['fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 gl.enable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
 
-let W,H,dpr;
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};
+let W,H,dpr,heads=[];
+const size=()=>{heads=secs.map(e=>{const h=e.querySelector('h1,h2');return h.getBoundingClientRect().top-e.getBoundingClientRect().top});dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};
 size();addEventListener('resize',size);
 let mx=9,my=9,push=0,want=0;
 addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/H*2;want=1});
@@ -263,17 +284,25 @@ function frame(ms){
   i=Math.min(2,Math.floor(P));const k=P-i;
   const phone=W<=760,set=phone?small:wide,asp=W/H,fit=Math.min(1,asp*1.1);
   const y0=(1-2*(h1.offsetTop+h1.offsetHeight*(phone?.93:.74))/H)-1.14*set[0][2]*fit;
-  /* keep the forms inside their half of a narrow window, and inside the top of a short phone */
-  const short=phone&&H<740,cap=phone?9:.42*asp/fit;
-  const at0=(j,c)=>{const v=set[j][c],form=j>0&&j<3;
-    if(short&&j===3&&c<3)return [0,.36,.48][c];
-    if(c===1)return j===0?y0:short&&form?.5:v;
-    if(c===2&&form)return Math.min(short?v*.85:v,cap);
+  /* narrow windows: fit each figure into the space between the top bar and the section's heading.
+     wide windows: keep the forms inside their half. */
+  const at0=(j,c)=>{
+    if(j===0)return c===1?y0:set[0][c];
+    const v=set[j][c],unit=H/2*fit;
+    if(!phone)return c===2&&j<3?Math.min(v,.42*asp/fit):v;
+    const top=68,room=Math.max(80,heads[j]-top);
+    if(j<3){if(c===2)return Math.min(room*.42,W*.4)/unit;if(c===1)return 1-2*(top+room/2)/H}
+    else{const sc=Math.min(room/2.95,W*.38)/unit;if(c===2)return sc;if(c===1)return 1-2*(top+(room-2.95*sc*unit)/2)/H-1.14*sc*fit}
     return v};
   const [ox,oy,sc,turn]=[0,1,2,3].map(c=>at0(i,c)+(at0(i+1,c)-at0(i,c))*k),sy=sc*fit;
   push+=(want-push)*.08;
-  aim(forms[i],'a');aim(forms[i+1],'b');
-  gl.uniform1f(U.fa,i===0?1:0);gl.uniform1f(U.fb,i===2?1:0);gl.uniform1f(U.mixk,k);
+  /* while Projects is on screen, a swipe carries the dots from one project's shape to the next */
+  const last=per.length-1,aimS=last?track.scrollLeft/(track.children[1].offsetLeft-track.children[0].offsetLeft):0,swiping=last>0&&Math.abs(P-1)<.02;
+  if(swiping&&!still){S+=(aimS-S)*.12;if(Math.abs(aimS-S)<.001)S=aimS}else S=Math.round(aimS);
+  S=Math.max(0,Math.min(last,S));forms[1]=per[Math.round(S)];
+  const j=Math.max(0,Math.min(last-1,Math.floor(S)));
+  if(swiping){aim(per[j],'a');aim(per[j+1],'b')}else{aim(forms[i],'a');aim(forms[i+1],'b')}
+  gl.uniform1f(U.fa,!swiping&&i===0?1:0);gl.uniform1f(U.fb,!swiping&&i===2?1:0);gl.uniform1f(U.mixk,swiping?S-j:k);
   gl.uniform1f(U.time,t);
   gl.uniform1f(U.yaw,turn+(want&&!still?mx*.34:Math.sin(t*.4)*.18));
   gl.uniform1f(U.pitch,want&&!still?-my*.05:0);
