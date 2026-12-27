@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 27, 2026
 
+### v21: Add space under Blog and Projects
+
+The section headings no longer crowd the title below them. The page also now shows the latest edits to the first blog post.
+
 ### v20: Fit the glasses to the nose
 
 The right side of the frame cut across the nose, and the glasses slid sideways when the head turned. The frame now goes around the nose evenly and stays in place.

@@ -36,7 +36,7 @@ To try the other color schemes, run `python3 build.py --colors` and open `colors
 
 ## Looking back
 
-[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v20`.
+[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v21`.
 
 ```
 git log --oneline              list every change
