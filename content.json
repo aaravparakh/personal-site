@@ -6,15 +6,17 @@
       "summary": "An AI command palette for the macOS menu bar. It reads what is on screen, takes action through the Gemini API, asks before it runs, and can undo.",
       "built_with": "Swift, SwiftUI, Gemini API",
       "github": "https://github.com/aaravparakh/CommandK",
-      "shape": "command"
+      "image": "images/command-k.webp",
+      "image_text": "Command-K open over GitHub, with \"Create a calendar event for team sync tomorrow at 3pm\" typed and a Create Event action ready to confirm"
     },
     {
       "title": "Gate200",
       "summary": "Backtests holding Bitcoin and Ethereum only above their 200-day average. The worst drop fell from 76% to 49%. Research only, with fake money.",
       "built_with": "Python",
       "github": "https://github.com/aaravparakh/gate200-research",
-      "shape": "chart",
-      "button": "View on GitHub"
+      "button": "View on GitHub",
+      "image": "images/gate200.webp",
+      "image_text": "Terminal showing the Gate200 results table: the plain 200-day rule compared with eight other ideas and their verdicts"
     }
   ]
 }

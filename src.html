@@ -74,6 +74,14 @@ dt{color:var(--grey)}
 .bar .step~.link{margin-left:auto}
 button.btn{cursor:pointer;font-family:inherit}
 
+/* project screenshots, moving in step with the slides */
+.shots{grid-column:1/7;align-self:center;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#0d1117}
+.strip{display:flex}
+.shot{flex:0 0 100%;aspect-ratio:1583/993;border:0;padding:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.shot:focus-visible{outline-offset:-4px}
+.zoom{overflow:auto}.zoom img{display:block;width:100%;min-width:900px;height:auto;border-radius:8px}
+
 /* everything in one list, and the note reader */
 dialog{width:100%;max-width:none;height:100%;max-height:none;border:0;background:var(--paper);color:var(--ink);padding:0 var(--g) 60px;overscroll-behavior:contain}
 .dtop{position:sticky;top:0;display:flex;justify-content:flex-end;background:var(--paper);padding:10px 0;margin-bottom:3vh}
@@ -90,14 +98,15 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-aspect-ratio:3/2){.intro{grid-column:1/-1;background:var(--paper);border-top:1px solid var(--line);margin:0 calc(var(--g)*-1) calc(var(--g)*-1);padding:20px var(--g) var(--g)}.intro p{max-width:34ch}.intro .btns{margin-top:18px}}
 @media(max-width:760px){
   .hero h1{white-space:normal;font-size:18.2vw;line-height:.86;top:calc(60px + 20px)}
-  .left,.right{grid-column:1/-1}
-  .text{padding-top:30svh}#contact .text{padding-top:44svh}
+  .left,.right,.shots{grid-column:1/-1}
+  .text{padding-top:30svh}#contact .text{padding-top:44svh}#projects .text{padding-top:22px}
+  .shots{justify-self:start;width:min(100%,calc(30svh*1.594))}
   .big{font-size:clamp(38px,12vw,60px)}h2{font-size:clamp(38px,12vw,60px)}
   .lede{margin-top:18px}dl{margin-top:24px}
   nav{font-size:15px}
   .slide dl{margin-top:20px}.all li{grid-template-columns:1fr}
 }
-@media(max-width:760px) and (max-height:739px){.text{padding-top:20svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
+@media(max-width:760px) and (max-height:739px){.text{padding-top:20svh}.slide .btns{margin-top:14px}.slide dl{margin-top:14px}.bar{margin-top:8px}.shots{width:min(100%,calc(25svh*1.594))}#projects .text{padding-top:16px}#contact .text{padding-top:44svh}.lede{font-size:17px;margin-top:12px}dl{margin-top:16px}dl div{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -125,6 +134,7 @@ __BLOG__
 </section>
 
 <section id="projects">
+__SHOTS__
   <div class="text right">
     <h2>Projects</h2>
 __PROJECTS__
@@ -170,16 +180,8 @@ const tilt=(v,ax,az)=>{
   }return o};
 const lit=(x,y,z)=>Math.max(0,-.5*x+.6*y+.62*z);
 
-/* looped square, as a tube */
-const A=.3,L=.27,TUBE=.115,LINE=2*(A+L),ARC=1.5*Math.PI*L;
-const command=()=>{
-  let u=R()*4*(LINE+ARC),x,y,nx,ny;
-  if(u<4*LINE){const e=u/LINE|0,t=(u%LINE)-A-L,o=e%2?A:-A;if(e<2){x=t;y=o;nx=0;ny=1}else{x=o;y=t;nx=1;ny=0}}
-  else{u-=4*LINE;const e=u/ARC|0,a=(u%ARC)/L-Math.PI/2,sx=e%2?1:-1,sy=e<2?1:-1;
-    nx=Math.cos(a)*sx;ny=Math.sin(a)*sy;x=sx*(A+L)+L*nx;y=sy*(A+L)+L*ny}
-  const w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w);nx*=c;ny*=c;
-  return [x+TUBE*nx,y+TUBE*ny,TUBE*z,nx,ny,z,.12+.6*lit(nx,ny,z)];
-};
+/* a flat panel the size of the project screenshots; the dots gather into it, then fade behind the image */
+const panel=()=>[R()*2-1,(R()*2-1)*.627,0,0,0,1,.3+.3*R()];
 
 /* fountain pen: a turned profile (position along the pen, radius, tone) with a slit nib */
 const PEN=[[-1,.006,.5],[-.93,.03,.5],[-.7,.115,.5],[-.69,.12,.02],[-.42,.15,.02],[-.415,.168,.8],[-.375,.168,.8],[-.37,.16,.1],[.1,.185,.1],[.105,.195,.8],[.155,.195,.8],[.16,.187,.1],[.88,.16,.1],[.96,.12,.1],[1,.01,.1]];
@@ -196,30 +198,13 @@ const pen=()=>{
   v.push(ink?0:(base>.4?2:0)+Math.min(1,base+(base>.4?.32:.62)*Math.pow(lit(v[3],v[4],v[5]),2)-(base>.4?.3:0)));
   return v;
 };
-/* Gate200: Bitcoin price (bars, log scale) and its 200-day average (line), 2020-07-05 to 2026-12-21,
-   from the repo's Kraken data. Dark bars: price above the average, so the rule holds. Pale: cash. */
-const PRICE=[.03,.094,.432,.693,.547,.661,.671,.609,.48,.329,.255,.405,.444,.472,.563,.619,.768,.782,.785,.961,.874,1,.984,.914,.786,.746,.872,.642];
-const MEAN=[0,.04,.166,.449,.619,.643,.649,.667,.609,.498,.363,.324,.374,.445,.465,.534,.674,.751,.765,.831,.889,.927,.962,.962,.898,.832,.808,.796];
-const chart=()=>{
-  const n=PRICE.length,gap=1.9/n,bx=i=>-.95+gap*(i+.5),hy=v=>-.62+1.3*v,half=gap*.36,deep=.06;
-  if(R()<.16){
-    const u=R()*(n-1),i=Math.min(n-2,u|0),q=u-i,w=R()*Math.PI*2,c=Math.cos(w),z=Math.sin(w);
-    return tilt([bx(u),hy(MEAN[i]+(MEAN[i+1]-MEAN[i])*q)+.02*c,.15+.02*z,0,c,z,2.42+.3*Math.max(0,c)],.12,0);
-  }
-  let i,top;do{i=R()*n|0;top=hy(PRICE[i])}while(R()*1.5>top+.82);
-  const base=-.8,hold=PRICE[i]>MEAN[i],w=R();let v;
-  if(w<.62)v=[bx(i)+(R()*2-1)*half,base+R()*(top-base),deep,0,0,1,hold?.2:.74];
-  else if(w<.72)v=[bx(i)+(R()*2-1)*half,top,(R()*2-1)*deep,0,1,.2,hold?.5:.95];
-  else{const e=R()<.5?-1:1;v=[bx(i)+e*half,base+R()*(top-base),(R()*2-1)*deep,e,0,.2,hold?.08:.55]}
-  return tilt(v,.12,0);
-};
 const make=f=>{const o=new Float32Array(N*7);for(let i=0;i<N;i++)o.set(f(),i*7);return o};
 
 const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 const pr=gl.createProgram();
 gl.attachShader(pr,sh(gl.VERTEX_SHADER,`
 attribute vec3 pa,na,pb,nb;attribute float ta,tb,sd;
-uniform float night,fa,fb,mixk,boom,mask,time,yaw,pitch,scale,push,aspect,px;uniform vec2 off,mouse;
+uniform float show,night,fa,fb,mixk,boom,mask,time,yaw,pitch,scale,push,aspect,px;uniform vec2 off,mouse;
 varying vec3 col;varying float al;
 void main(){
   /* each dot leaves and lands at its own moment */
@@ -256,6 +241,7 @@ void main(){
   al=foot*mix(smoothstep(-.7,-.2,m.z),1.,fly);
   al*=(1.-clamp(f,0.,1.)*.7)*(1.-boom*smoothstep(.45,.8,p.y)*.65*isface);
   if(mask>.5){col=mix(vec3(.043,.043,.039),col,.6);al=step(-.15,m.z)*mix(1.,smoothstep(-1.6,-1.1,p.y),isface)*(1.-clamp(fly*3.,0.,1.))*(1.-boom*mix(1.,smoothstep(.5,.85,p.y),isface));}
+  al*=show;
 }`));
 gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`
 precision mediump float;varying vec3 col;varying float al;
@@ -264,15 +250,14 @@ gl.linkProgram(pr);gl.useProgram(pr);
 const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
 const at={};['pa','na','ta','pb','nb','tb','sd'].forEach(n=>{at[n]=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(at[n])});
 buf(seed);gl.vertexAttribPointer(at.sd,1,gl.FLOAT,false,0,0);
-const faceBuf=buf(face),shapes={command:buf(make(command)),chart:buf(make(chart))},forms=[faceBuf,buf(make(pen)),shapes.command,faceBuf];
-const track=document.querySelector('#projects .track'),per=[...track.children].map(e=>shapes[e.dataset.shape]||shapes.command);
-let S=0,night=+root.classList.contains('dark');
+const faceBuf=buf(face),forms=[faceBuf,buf(make(pen)),buf(make(panel)),faceBuf];
+let night=+root.classList.contains('dark');
 const aim=(b,x)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(at['p'+x],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(at['n'+x],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(at['t'+x],1,gl.FLOAT,false,28,24)};
-const U={};['night','fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+const U={};['show','night','fa','fb','mixk','boom','mask','time','yaw','pitch','scale','push','aspect','px','off','mouse'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
 gl.enable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
 
-let W,H,dpr,heads=[];
-const size=()=>{heads=secs.map(e=>{const h=e.querySelector('h1,h2');return h.getBoundingClientRect().top-e.getBoundingClientRect().top});dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};
+let W,H,dpr,heads=[],shot={x:0,y:0,w:0};
+const size=()=>{const q=document.querySelector('.shots'),a=q.getBoundingClientRect(),o=secs[2].getBoundingClientRect();shot={x:a.left+a.width/2,y:a.top-o.top+a.height/2,w:a.width};heads=secs.map(e=>{const h=e.querySelector('h1,h2');return h.getBoundingClientRect().top-e.getBoundingClientRect().top});dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height)};
 size();addEventListener('resize',size);
 let mx=9,my=9,push=0,want=0;
 addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=1-e.clientY/H*2;want=1});
@@ -299,6 +284,7 @@ function frame(ms){
   const at0=(j,c)=>{
     if(j===0)return c===1?y0:set[0][c];
     const v=set[j][c],unit=H/2*fit;
+    if(j===2)return c===0?shot.x/W*2-1:c===1?1-2*shot.y/H:c===2?shot.w*.46/unit:0;
     if(!phone)return c===2&&j<3?Math.min(v,.42*asp/fit):v;
     const top=68,room=Math.max(80,heads[j]-top);
     if(j<3){if(c===2)return Math.min(room*.42,W*.4)/unit;if(c===1)return 1-2*(top+room/2)/H}
@@ -306,14 +292,10 @@ function frame(ms){
     return v};
   const [ox,oy,sc,turn]=[0,1,2,3].map(c=>at0(i,c)+(at0(i+1,c)-at0(i,c))*k),sy=sc*fit;
   push+=(want-push)*.08;
-  /* while Projects is on screen, a swipe carries the dots from one project's shape to the next */
-  const last=per.length-1,aimS=last?track.scrollLeft/(track.children[1].offsetLeft-track.children[0].offsetLeft):0,swiping=last>0&&Math.abs(P-2)<.02;
-  if(swiping&&!still){S+=(aimS-S)*.12;if(Math.abs(aimS-S)<.001)S=aimS}else S=Math.round(aimS);
-  S=Math.max(0,Math.min(last,S));forms[2]=per[Math.round(S)];
-  const j=Math.max(0,Math.min(last-1,Math.floor(S)));
-  if(swiping){aim(per[j],'a');aim(per[j+1],'b')}else{aim(forms[i],'a');aim(forms[i+1],'b')}
+  aim(forms[i],'a');aim(forms[i+1],'b');
   night+=(+root.classList.contains('dark')-night)*(still?1:.15);gl.uniform1f(U.night,night);
-  gl.uniform1f(U.fa,!swiping&&i===0?1:0);gl.uniform1f(U.fb,!swiping&&i===2?1:0);gl.uniform1f(U.mixk,swiping?S-j:k);
+  gl.uniform1f(U.show,Math.max(0,Math.min(1,(Math.abs(P-2)-.12)/.4)));
+  gl.uniform1f(U.fa,i===0?1:0);gl.uniform1f(U.fb,i===2?1:0);gl.uniform1f(U.mixk,k);
   gl.uniform1f(U.time,t);
   gl.uniform1f(U.yaw,turn+(want&&!still?mx*.34:Math.sin(t*.4)*.18));
   gl.uniform1f(U.pitch,want&&!still?-my*.05:0);
@@ -348,16 +330,20 @@ document.querySelector('.theme').onclick=()=>{
     const to=(i,jump)=>{i=Math.max(0,Math.min(n-1,i));track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:jump||calm?'instant':'smooth'})};
     go[sec.id]=to;
     if(n<2)return;
-    const mark=()=>{const i=at();count.textContent=`${i+1} of ${n}`;prev.disabled=i===0;next.disabled=i===n-1};
+    const strip=sec.querySelector('.strip');
+    const mark=()=>{const i=at();if(strip)strip.style.transform=`translateX(${-100*track.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft)}%)`;count.textContent=`${i+1} of ${n}`;prev.disabled=i===0;next.disabled=i===n-1};
     track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
     prev.onclick=()=>to(at()-1);next.onclick=()=>to(at()+1);
     /* the rest of the section, figure included, can be swiped too */
-    let x=0,y=0,on=false;sec.style.touchAction='pan-y';track.style.touchAction='auto';
-    sec.addEventListener('pointerdown',e=>{on=!e.target.closest('.track,a,button');x=e.clientX;y=e.clientY});
-    sec.addEventListener('pointerup',e=>{const dx=e.clientX-x;if(on&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(e.clientY-y))to(at()+(dx<0?1:-1));on=false});
+    let x=0,y=0,on=false,swiped=false;sec.style.touchAction='pan-y';track.style.touchAction='auto';
+    sec.addEventListener('pointerdown',e=>{swiped=false;on=!e.target.closest('.track,a,button:not(.shot)');x=e.clientX;y=e.clientY});
+    sec.addEventListener('pointerup',e=>{const dx=e.clientX-x;if(on&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(e.clientY-y)){swiped=true;to(at()+(dx<0?1:-1))}on=false});
+    /* a drag across a screenshot is a swipe, not a click */
+    sec.addEventListener('click',e=>{if(swiped&&e.target.closest('.shot'))e.stopPropagation();swiped=false});
   });
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-open],[data-close],[data-go]');if(!b)return;
+    if(b.dataset.open==='shot'){const a=b.querySelector('img'),z=document.querySelector('#shot img');z.src=a.src;z.alt=a.alt}
     if(b.dataset.open)document.getElementById(b.dataset.open).showModal();
     else{b.closest('dialog').close();if(b.dataset.go){const [id,i]=b.dataset.go.split(':');go[id](+i,true)}}
   });

@@ -18,7 +18,7 @@ content = json.loads((here / 'content.json').read_text())
 preview = '--preview' in sys.argv
 if preview:
     for k in ('two', 'three'):
-        content['projects'].append({'title': f'Sample {k}', 'summary': 'Sample text, only here to try the swipe.', 'built_with': 'Sample', 'github': 'https://github.com/aaravparakh'})
+        content['projects'].append({**{k2: content['projects'][0][k2] for k2 in ('image', 'image_text')}, **{'title': f'Sample {k}', 'summary': 'Sample text, only here to try the swipe.', 'built_with': 'Sample', 'github': 'https://github.com/aaravparakh'}})
         content['blog'].append({'title': f'Sample post {k}', 'date': 'Sample date', 'summary': 'Sample text, only here to try the swipe.', 'body': 'First sample paragraph.\n\nSecond sample paragraph.'})
 NAMES = {'projects': 'projects', 'blog': 'posts'}
 ARROW = '<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 10 10 1M2.5 1H10v7.500"/></svg>'
@@ -41,7 +41,7 @@ def section(kind, empty):
     out = [f'    <div class="track" tabindex="0" role="group" aria-label="{kind.title()}">']
     for i, x in enumerate(items):
         a = act(kind, i, x, 'btn solid')
-        out.append(f'      <article class="slide" data-shape="{e(x.get("shape", ""))}"><h3 class="big">{e(x["title"])}</h3><p class="lede">{e(x["summary"])}</p>'
+        out.append(f'      <article class="slide"><h3 class="big">{e(x["title"])}</h3><p class="lede">{e(x["summary"])}</p>'
             + (f'<div class="btns">{a}</div>' if a else '')
             + (f'<dl><div><dt>Built with</dt><dd>{e(x["built_with"])}</dd></div></dl>' if x.get('built_with') else '')
             + (f'<p class="when">{e(x["date"])}</p>' if x.get('date') else '') + '</article>')
@@ -53,9 +53,18 @@ def section(kind, empty):
     out.append(f'      <button class="link" data-open="all-{kind}">All {NAMES[kind]}</button>\n    </div>')
     return '\n'.join(out)
 
+def picture(x):
+    data = base64.b64encode((here / x['image']).read_bytes()).decode()
+    return f'data:image/{pathlib.Path(x["image"]).suffix[1:].replace("jpg", "jpeg")};base64,{data}'
+
+def shots():
+    return '  <div class="shots"><div class="strip">' + ''.join(
+        f'<button class="shot" data-open="shot" data-i="{i}" aria-label="Enlarge the {e(x["title"])} screenshot"><img src="{picture(x)}" alt="{e(x["image_text"])}" draggable="false"></button>'
+        for i, x in enumerate(content['projects'])) + '</div></div>'
+
 def dialogs():
     top = '<div class="dtop"><button class="btn" data-close="1">Close</button></div>'
-    out = []
+    out = [f'<dialog id="shot" aria-label="Screenshot">{top}<div class="zoom"><img alt=""></div></dialog>']
     for kind in ('projects', 'blog'):
         if not content[kind]: continue
         rows = ''.join(f'<li><button class="name" data-go="{kind}:{i}">{e(x["title"])}</button><p>{e(x["summary"])}</p>{act(kind, i, x, "link")}</li>' for i, x in enumerate(content[kind]))
@@ -68,6 +77,7 @@ def dialogs():
 
 html = html.replace('__PROJECTS__', section('projects', 'The first project is coming soon.'))
 html = html.replace('__BLOG__', section('blog', "Short posts on what I'm reading, building or changing my mind about. The first one is coming soon."))
+html = html.replace('__SHOTS__', shots())
 html = html.replace('__DIALOGS__', dialogs())
 html = html.replace('__BLOB__', base64.b64encode(blob).decode())
 glide = re.findall(r'<script>\n(/\* soft settle.*?)</script>', page, re.S)[0].strip()
