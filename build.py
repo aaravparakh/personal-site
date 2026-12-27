@@ -69,7 +69,7 @@ def picture(x):
 
 def shots():
     return '  <div class="shots"><div class="strip">' + ''.join(
-        f'<button class="shot" data-open="shot" data-i="{i}" aria-label="Enlarge the {e(x["title"])} screenshot"><img src="{picture(x)}" alt="{e(x["image_text"])}" draggable="false"></button>'
+        f'<button class="shot" data-open="shot" data-i="{i}" aria-label="Enlarge the {e(x["title"])} screenshot"><img src="{picture(x)}" alt="{e(x["image_text"])}" draggable="false"><span class="grow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.500 2H14v4.500M14 2 9 7M6.500 14H2V9.500M2 14l5-5"/></svg></span></button>'
         for i, x in enumerate(content['projects'])) + '</div></div>'
 
 def dialogs():
