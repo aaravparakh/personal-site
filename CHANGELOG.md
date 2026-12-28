@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 27, 2026
 
+### v23: Move Blog to the top left corner
+
+The Blog heading now sits in the corner under the menu, with the post at the bottom. On phones the pen fills the space above the post title.
+
 ### v22: Rebuild the site automatically
 
 Editing a post or project on GitHub now updates the live site by itself. Only the finished page is published, not the source files.

@@ -41,7 +41,7 @@ You can also edit `posts/`, `content.json` or `palettes.json` right on GitHub, e
 
 ## Looking back
 
-[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v22`.
+[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v23`.
 
 ```
 git log --oneline              list every change
