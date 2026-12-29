@@ -6,7 +6,7 @@
 <title>Aarav Parakh</title>
 <meta name="description" content="Aarav Parakh studies applied math at UNC Chapel Hill, follows markets and builds software on the side.">
 <meta name="theme-color" content="#F8F8F8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DM4mxAQMsR6NaRMTDtbY6SBPTuD2mzcf6O53IqbW4qg=' 'sha256-tWU0fpHutDb02nEUR2gBj3tkBQ9/UFcUMdXuhY11bDY=' 'sha256-ufgheDjWme40ESz0y654WHJ/CDNIRg2vH79xYpMxx20=' 'sha256-h+rnCBASJRVLg7+bU9/cJb4Gy7PbWh3x3Mt0AsldXGY='; style-src 'sha256-ySTiXGKL67W6PgZHOHLj8hiUMHg++ZqCuoxxrV7cr6A='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DM4mxAQMsR6NaRMTDtbY6SBPTuD2mzcf6O53IqbW4qg=' 'sha256-CPDQHmuabf+fDyCfT12ATkSX8CQpCONqR2bUzZOt71Y=' 'sha256-ufgheDjWme40ESz0y654WHJ/CDNIRg2vH79xYpMxx20=' 'sha256-h+rnCBASJRVLg7+bU9/cJb4Gy7PbWh3x3Mt0AsldXGY='; style-src 'sha256-ySTiXGKL67W6PgZHOHLj8hiUMHg++ZqCuoxxrV7cr6A='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="Aarav Parakh">
 <meta property="og:description" content="Applied math at UNC Chapel Hill. Markets and software on the side.">
@@ -371,9 +371,9 @@ void main(){
     light*=smoothstep(8.,130.,length(o))*smoothstep(ceil0-6.,ceil0+50.,at.y);
     light*=smoothstep(0.,.35,(1.-born)*1.7-g.y*.75);
     vec2 e=(at-glow)/(reach*.3);float near=min(1.,1.35*exp(-dot(e,e)*1.5));
-    vec3 grey=mix(vec3(.36,.38,.41),vec3(.60,.60,.62),night),pink=mix(vec3(.76,.27,.74),vec3(.93,.67,.94),night),blue=mix(vec3(.03,.47,.85),vec3(.24,.70,.96),night);
+    vec3 grey=mix(mix(vec3(.40,.13,.50),vec3(.07,.23,.47),smoothstep(.05,.6,g.y)),vec3(.62,.62,.64),night),pink=mix(vec3(.88,.16,.68),vec3(.93,.67,.94),night),blue=mix(vec3(.0,.48,.98),vec3(.24,.70,.96),night);
     vec3 c2=mix(grey,mix(pink,blue,smoothstep(.12,.62,g.y)),near);
-    float big=grid.x*sqrt(light)*(.66+.12*near)*px.y,a2=pa.z*smoothstep(.015,.06,light)*mix(.3,.92,min(1.,light*1.3+near*.4));
+    float big=grid.x*sqrt(light)*(mix(.8,.7,night)+.14*near)*px.y,a2=pa.z*smoothstep(.015,.06,light)*mix(mix(.5,.3,night),mix(1.,.94,night),min(1.,light*1.3+near*.4));
     /* the dots swell and spread away from the cursor, as they do on the other shapes */
     vec2 u=here-mouse;u.x*=aspect;float puff=push*exp(-dot(u,u)/.03);
     here+=vec2(u.x/aspect,u.y)*puff*1.3+dir.xy*puff*.03;big*=1.+puff;a2*=1.-.25*puff;
