@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 28, 2026
 
+### v30: Make the galaxy spin
+
+It makes a full turn about every 30 seconds, with its arms trailing behind. It stays still when reduce motion is on.
+
 ### v29: Give the galaxy color in light mode
 
 The dots are bigger and bolder in light mode, purple and pink in the middle and deep blue in the arms.

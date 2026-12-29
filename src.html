@@ -305,7 +305,7 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
 /* how bright the galaxy is at a point of the screen; x: light, y: distance from its middle */
 vec2 galaxy(vec2 g){
   g=mat2(.985,-.174,.174,.985)*g;g.y/=.5;g*=1.-.13*g.y;
-  float r=length(g),a=atan(g.y,g.x)-time*.045,w=2.3*log(r+.09);
+  float r=length(g),a=atan(g.y,g.x)+time*.2,w=2.3*log(r+.09);
   vec2 q=r*vec2(cos(a),sin(a));
   float n=.38*noise(q*6.+20.)+.34*noise(q*15.+50.)+.28*noise(q*34.+90.);
   float arm=pow(.5+.5*cos(2.*(a-w)),3.),faint=pow(.5+.5*cos(2.*(a-w)+2.6),6.);
