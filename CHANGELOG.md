@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 28, 2026
 
+### v28: Add more dots to the galaxy
+
+The grid is finer, with about twice as many dots, fuller arms and more small stars.
+
 ### v27: Turn the homepage into a galaxy of dots
 
 A slowly turning galaxy sits on a grid of dots. Dots near the cursor swell, spread and glow pink to blue, and they all fly into the pen on the way to the blog. The portrait stays on the last page.
