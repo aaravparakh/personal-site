@@ -4,6 +4,12 @@ Every version of the site, newest first. The tag is the version number, so `git 
 
 Versions v0 to v18 were added to git afterwards from saved copies. Their times are when each copy was saved. In v0 to v9, the CV link was taken out and the email address was masked, to keep them private.
 
+## December 28, 2026
+
+### v24: Rename the first post to Two Sided Spectrum
+
+The first blog post has a new title. The text is the same.
+
 ## December 27, 2026
 
 ### v23: Move Blog to the top left corner
