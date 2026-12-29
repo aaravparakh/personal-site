@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 28, 2026
 
+### v26: Add a photo in the top left corner
+
+A small round photo replaces the AP initials. It still leads back to the top.
+
 ### v25: Remove the UNC email
 
 Contact now shows one email address and LinkedIn.

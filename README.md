@@ -12,7 +12,7 @@ The whole site is one file, `index.html`. Open it in a browser and it works, wit
 | `src.html` | The page itself: layout, styles, animations and the dot portrait code. |
 | `content.json` | Blog posts and projects: titles, summaries, links and images. |
 | `posts/` | The full text of longer blog posts. |
-| `images/` | Project screenshots. |
+| `images/` | Project screenshots and the photo in the top left corner. |
 | `palettes.json` | Color schemes. `"use"` picks the one the site shows. |
 | `scroll.js` | Makes scrolling settle on a section and the menu links glide. |
 | `portrait.bin` | The portrait's dots. |

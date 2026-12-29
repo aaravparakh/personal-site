@@ -82,6 +82,7 @@ def dialogs():
 
 html = html.replace('__PROJECTS__', section('projects', 'The first project is coming soon.'))
 html = html.replace('__BLOG__', section('blog', "Short posts on what I'm reading, building or changing my mind about. The first one is coming soon."))
+html = html.replace('__AVATAR__', picture({'image': 'images/avatar.webp'}))  # the photo in the top left corner
 html = html.replace('__SHOTS__', shots())
 html = html.replace('__DIALOGS__', dialogs())
 html = html.replace('__BLOB__', base64.b64encode(blob).decode())
