@@ -6,6 +6,10 @@ Versions v0 to v18 were added to git afterwards from saved copies. Their times a
 
 ## December 28, 2026
 
+### v25: Remove the UNC email
+
+Contact now shows one email address and LinkedIn.
+
 ### v24: Rename the first post to Two Sided Spectrum
 
 The first blog post has a new title. The text is the same.
