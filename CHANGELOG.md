@@ -4,6 +4,12 @@ Every version of the site, newest first. The tag is the version number, so `git 
 
 Versions v0 to v18 were added to git afterwards from saved copies. Their times are when each copy was saved. In v0 to v9, the CV link was taken out and the email address was masked, to keep them private.
 
+## December 29, 2026
+
+### v31: Rename Blog to Notes
+
+The menu, heading and buttons now say Notes. Links to the first note still work.
+
 ## December 28, 2026
 
 ### v30: Make the galaxy spin

@@ -1,6 +1,6 @@
 # Aarav Parakh, personal site
 
-My portfolio: a portrait made of 109,327 dots that turns into a pen as you scroll, plus my blog, projects and contact links.
+My portfolio: a galaxy made of dots that turns into a pen and then a portrait as you scroll, plus my notes, projects and contact links.
 
 The whole site is one file, `index.html`. Open it in a browser and it works, with nothing to install and nothing loaded from other sites.
 
@@ -10,8 +10,8 @@ The whole site is one file, `index.html`. Open it in a browser and it works, wit
 |---|---|
 | `index.html` | The finished site. Made by `build.py`, so don't edit it by hand. |
 | `src.html` | The page itself: layout, styles, animations and the dot portrait code. |
-| `content.json` | Blog posts and projects: titles, summaries, links and images. |
-| `posts/` | The full text of longer blog posts. |
+| `content.json` | Notes and projects: titles, summaries, links and images. |
+| `posts/` | The full text of longer notes. |
 | `images/` | Project screenshots and the photo in the top left corner. |
 | `palettes.json` | Color schemes. `"use"` picks the one the site shows. |
 | `scroll.js` | Makes scrolling settle on a section and the menu links glide. |
@@ -30,7 +30,7 @@ The whole site is one file, `index.html`. Open it in a browser and it works, wit
 
 ```
 git add -A
-git commit -m "Add post about ..."
+git commit -m "Add note about ..."
 ```
 
 To try the other color schemes, run `python3 build.py --colors` and open `colors.html`.
@@ -41,7 +41,7 @@ You can also edit `posts/`, `content.json` or `palettes.json` right on GitHub, e
 
 ## Looking back
 
-[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v30`.
+[CHANGELOG.md](CHANGELOG.md) explains every version in plain words. Each one has a tag, `v0` to `v31`.
 
 ```
 git log --oneline              list every change
